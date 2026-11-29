@@ -2,7 +2,7 @@
 title: "sane-env"
 date: 2026-11-19
 tags: ["Wargame"]
-updated: 2026-11-27
+updated: 2026-11-29
 # 이 파일은 Notion 에서 만들어졌습니다. 직접 고치면 다음 동기화에 덮입니다.
 # 원본: https://app.notion.com/p/sane-env-41d830f66e3d80e9b6bcc737bca7677a
 ---
@@ -19,7 +19,7 @@ setenv() 함수의 3번째 인자 값은 overwrite 여부로, 1은 이미 데이
 system() 함수가 cat \~/flag 명령어를 실행하며 2개의 환경 변수가 쓰이는데, cat은 system() 함수가 절대 경로로 쓰이지 않은 cat 명령어를 찾기 위해 저장되어 있는 경로인 PATH 환경 변수를 활용하여 파일을 찾아 수행하고, \~/flag에서는 \~가 HOME 환경 변수를 사용한다.
 PATH는 system() 함수 실행 전마다 confstr() 함수로 프로세스 밖의 시스템 설정 값을 가져와 초기화 하기에 PATH를 수정하고 실행해도 기본 값으로 유지된다.
 # Exploit
-```assembly
+```python
 from pwn import *
 
 # p = process('./sane-env')

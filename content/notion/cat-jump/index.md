@@ -2,14 +2,14 @@
 title: "cat_jump"
 date: 2026-11-27
 tags: ["Wargame"]
-updated: 2026-11-27
+updated: 2026-11-29
 # 이 파일은 Notion 에서 만들어졌습니다. 직접 고치면 다음 동기화에 덮입니다.
 # 원본: https://app.notion.com/p/cat_jump-425830f66e3d8082a39fd996e57c4148
 ---
 # Structure
 ![](a7c80bed64.png)
 ![](afaff22cc8.png)
-rand() 함수의 seed를 time(NULL)로 지정하고 rand() 값을 2로 나누어 장애물의 위치를 0또는 1로 값을 정ㅎ한 뒤에 왼쪽 점프를 h, 오른쪽 점프를 l로 입력받는다.
+rand() 함수의 seed를 time(NULL)로 지정하고 rand() 값을 2로 나누어 장애물의 위치를 0또는 1로 값을 정한 뒤에 왼쪽 점프를 h, 오른쪽 점프를 l로 입력받는다.
 ![](75254b9a47.png)
 캣닢이 있으면 장애물이 있더라도 넘어가며, 아까 구한 장애물 값과 비교하여 해당 방향에 장애물이 있는지 확인한다.
 rand() 함수를 한 번 더 호출하고 최대 값인 RAND_MAX로 나누어 0.1보다 작으면 캣닢을 얻을 수 있도록 한다.
