@@ -2768,9 +2768,22 @@
       return fallbackCopy(text);
     }
 
-    var LABEL = t("복사", "Copy");
-    var DONE = t("복사됨", "Copied");
-    var FAIL = t("실패", "Failed");
+    var LABEL = t("코드 복사", "Copy code");
+    var DONE = t("복사했습니다", "Copied");
+    var FAIL = t("복사하지 못했습니다", "Copy failed");
+
+    // 겹친 네모(복사) · 체크(완료) · 느낌표(실패). 글자 대신 아이콘만 둡니다.
+    var SVG = '<svg viewBox="0 0 16 16" aria-hidden="true" focusable="false">';
+    var ICON_COPY = SVG + '<rect x="5.5" y="5.5" width="8" height="8" rx="1.5"/>' +
+      '<path d="M10.5 3.5v-.5a1.5 1.5 0 0 0-1.5-1.5H4A1.5 1.5 0 0 0 2.5 3v5A1.5 1.5 0 0 0 4 9.5h.5"/></svg>';
+    var ICON_DONE = SVG + '<path d="M3 8.5 6.5 12 13 4.5"/></svg>';
+    var ICON_FAIL = SVG + '<path d="M8 3.5v5.5M8 12v.5"/></svg>';
+
+    function setState(btn, icon, label) {
+      btn.innerHTML = icon;
+      btn.setAttribute("aria-label", label);
+      btn.title = label;
+    }
 
     blocks.forEach(function (wrap) {
       var code = $("pre code", wrap) || $("pre", wrap);
@@ -2779,8 +2792,7 @@
       var btn = document.createElement("button");
       btn.type = "button";
       btn.className = "wr-copy";
-      btn.textContent = LABEL;
-      btn.setAttribute("aria-label", t("코드 복사", "Copy code"));
+      setState(btn, ICON_COPY, LABEL);
       wrap.appendChild(btn);
 
       var timer = null;
@@ -2788,14 +2800,14 @@
         // 끝의 줄바꿈 하나는 떼어 붙여 넣을 때 빈 줄이 생기지 않게 합니다.
         var text = (code.textContent || "").replace(/\n$/, "");
         copy(text).then(function () {
-          btn.textContent = DONE;
+          setState(btn, ICON_DONE, DONE);
           btn.classList.add("is-done");
         }, function () {
-          btn.textContent = FAIL;
+          setState(btn, ICON_FAIL, FAIL);
         }).then(function () {
           clearTimeout(timer);
           timer = setTimeout(function () {
-            btn.textContent = LABEL;
+            setState(btn, ICON_COPY, LABEL);
             btn.classList.remove("is-done");
           }, 1600);
         });

@@ -107,7 +107,7 @@ light  : bg-1 #ece9e2   bg-2 #e0dcd3   fg #191815   accent #2a52cc
 ## 4. 치수 · 간격
 
 - 셸 최대 폭 `--shell: 1280px`, 좌우 여백 `--gutter: clamp(1.25rem, 4.5vw, 4rem)`
-- 반지름: 작은 것 `--radius: 4px`, 카드·패널 `--radius-lg: 16px`, 알약은 `99px`
+- 반지름: 작은 것 `--radius: 4px`, 글 속 그림 `--radius-md: 8px`, 카드·패널 `--radius-lg: 16px`, 알약은 `99px`
 - 섹션 위아래 여백 `clamp(4.5rem, 10vh, 7rem)` — 이 값이어야 한 섹션이 한 화면에 들어갑니다
 - 선은 항상 1px. 굵은 구분선을 만들지 않습니다
 

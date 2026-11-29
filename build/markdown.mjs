@@ -51,6 +51,37 @@ const escapeHtml = (s) =>
     ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]),
   );
 
+/* 그림 캡션 끝의 {…} 표기를 읽습니다. 크기와 정렬을 섞어 쓸 수 있습니다.
+     {50%}  {400px}  {400}  {center}  {right}  {50% center}  {left}
+   알아보지 못하는 낱말이 하나라도 있으면 표기가 아니라 캡션 글로 봅니다.
+   ("{참고}" 같은 캡션이 사라지지 않게) */
+const HINT = /\s*\{([^{}]*)\}\s*$/;
+
+export function parseImageHint(text) {
+  const raw = String(text || "").trim();
+  const m = raw.match(HINT);
+  if (!m) return { caption: raw, want: null, align: null };
+
+  let want = null;
+  let align = null;
+  for (const word of m[1].trim().split(/[\s,]+/).filter(Boolean)) {
+    const size = word.match(/^(\d{1,4})(%|px)?$/i);
+    if (size) {
+      const n = Number(size[1]);
+      const unit = size[2] === "%" ? "%" : "px";
+      if (unit === "%" ? n < 1 || n > 100 : n < 1) return { caption: raw, want: null, align: null };
+      want = { n, unit };
+    } else if (/^(left|center|right)$/i.test(word)) {
+      align = word.toLowerCase();
+    } else {
+      return { caption: raw, want: null, align: null };
+    }
+  }
+  if (!want && !align) return { caption: raw, want: null, align: null };
+  // 왼쪽이 기본이라 data-align 을 붙이지 않습니다.
+  return { caption: raw.slice(0, m.index).trim(), want, align: align === "left" ? null : align };
+}
+
 /* 렌더러를 하나 만듭니다. langs 는 collectFenceLangs 결과를 넘기세요. */
 export async function createRenderer(langs = []) {
   const highlighter = await createHighlighter({
@@ -119,7 +150,10 @@ export async function createRenderer(langs = []) {
        · 직접: 캡션 끝에 {50%} 나 {400px} 를 적으면 그 크기로 그립니다.
          Notion 에서 손으로 줄인 크기는 API 가 알려주지 않아서, 꼭
          맞춰야 하는 그림은 이렇게 적어 둡니다. 이 표기는 화면에서는
-         지워집니다. */
+         지워집니다.
+
+     정렬은 왼쪽이 기본입니다. Notion 의 정렬도 API 에 없어서, 캡션에
+     {center} · {right} 를 적으면 바꿉니다 (parseImageHint). */
   md.core.ruler.push("lone_image_figure", (state) => {
     const t = state.tokens;
     for (let i = 1; i < t.length - 1; i++) {
@@ -130,7 +164,8 @@ export async function createRenderer(langs = []) {
         (c) => !(c.type === "text" && !c.content.trim()) && c.type !== "softbreak",
       );
       if (kids.length !== 1 || kids[0].type !== "image") continue;
-      t[i - 1].meta = { ...(t[i - 1].meta || {}), figure: true };
+      const { align } = parseImageHint(kids[0].content || "");
+      t[i - 1].meta = { ...(t[i - 1].meta || {}), figure: true, align };
       t[i + 1].meta = { ...(t[i + 1].meta || {}), figure: true };
       kids[0].meta = { ...(kids[0].meta || {}), figure: true };
     }
@@ -142,25 +177,22 @@ export async function createRenderer(langs = []) {
   const defaultParaClose =
     md.renderer.rules.paragraph_close ||
     ((tokens, idx, options, _env, self) => self.renderToken(tokens, idx, options));
-  md.renderer.rules.paragraph_open = (tokens, idx, options, env, self) =>
-    tokens[idx].meta?.figure ? '<figure class="wr-fig">' : defaultParaOpen(tokens, idx, options, env, self);
+  md.renderer.rules.paragraph_open = (tokens, idx, options, env, self) => {
+    const meta = tokens[idx].meta;
+    if (!meta?.figure) return defaultParaOpen(tokens, idx, options, env, self);
+    return meta.align ? `<figure class="wr-fig" data-align="${meta.align}">` : '<figure class="wr-fig">';
+  };
   md.renderer.rules.paragraph_close = (tokens, idx, options, env, self) =>
     tokens[idx].meta?.figure ? "</figure>\n" : defaultParaClose(tokens, idx, options, env, self);
-
-  const SIZE_HINT = /\s*\{\s*(\d{1,4})\s*(%|px)?\s*\}\s*$/i;
 
   md.renderer.rules.image = (tokens, idx, options, env, self) => {
     const tok = tokens[idx];
     const src = tok.attrGet("src") || "";
     const title = tok.attrGet("title");
 
-    let caption = self.renderInlineAsText(tok.children || [], options, env).trim();
-    let want = null;
-    caption = caption.replace(SIZE_HINT, (_m, n, unit) => {
-      want = { n: Number(n), unit: unit === "%" ? "%" : "px" };
-      return "";
-    }).trim();
-    if (want && want.unit === "%" && (want.n < 1 || want.n > 100)) want = null;
+    const { caption, want } = parseImageHint(
+      self.renderInlineAsText(tok.children || [], options, env),
+    );
 
     let key = src;
     try { key = decodeURIComponent(src); } catch {}

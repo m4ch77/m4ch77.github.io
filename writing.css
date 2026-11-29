@@ -423,26 +423,33 @@
   max-width: 100%;
   height: auto;
   border: 1px solid var(--line);
-  border-radius: var(--radius-lg);
+  /* 스크린샷은 모서리가 각진 화면이라 카드만큼 둥글리면 과해 보입니다. */
+  border-radius: var(--radius-md);
 }
 
 /* 혼자 선 그림. 빌드가 width/height 를 "찍었던 화면에서의 크기" 로
-   넣어 두므로, 본문보다 작은 그림은 그 크기 그대로 가운데에 섭니다
-   (Notion 의 기본 정렬과 같습니다). 큰 그림은 본문 폭까지만 줄어듭니다. */
+   넣어 두므로, 본문보다 작은 그림은 그 크기 그대로 섭니다. 큰 그림은
+   본문 폭까지만 줄어듭니다.
+
+   정렬은 왼쪽이 기본입니다. Notion 에서 고른 정렬은 크기와 마찬가지로
+   API 가 알려주지 않습니다. 캡션에 {center} · {right} 를 적으면 바꿉니다
+   (빌드가 data-align 을 붙입니다). */
 .wr-fig {
   margin-inline: 0;
   display: flex;
   flex-direction: column;
-  align-items: center;
+  align-items: flex-start;
 }
-.wr-fig img { margin-inline: auto; }
+.wr-fig[data-align="center"] { align-items: center; }
+.wr-fig[data-align="right"] { align-items: flex-end; }
 .wr-fig figcaption {
   margin-top: 0.6em;
   font-size: 0.82em;
   line-height: 1.5;
   color: var(--dim);
-  text-align: center;
 }
+.wr-fig[data-align="center"] figcaption { text-align: center; }
+.wr-fig[data-align="right"] figcaption { text-align: right; }
 
 /* Notion 의 빈 블록 — 글쓴이가 일부러 띄운 한 줄입니다. 높이는 0 이고
    앞뒤 문단 간격이 한 번 더 들어가서 그만큼 벌어집니다. */
@@ -499,16 +506,17 @@
 
 .wr-copy {
   position: absolute;
-  top: 0.55rem;
-  right: 0.55rem;
-  padding: 0.3em 0.7em;
-  font-family: var(--font-mono);
-  font-size: 0.68rem;
-  letter-spacing: 0.06em;
+  top: 0.5rem;
+  right: 0.5rem;
+  display: grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  padding: 0;
   color: var(--dim);
   background: var(--card);
   border: 1px solid var(--line2);
-  border-radius: 99px;
+  border-radius: var(--radius-md);
   cursor: pointer;
   user-select: none;
   opacity: 0;
@@ -517,6 +525,15 @@
 .wr-code:hover .wr-copy,
 .wr-copy:focus-visible,
 .wr-copy.is-done { opacity: 1; }
+.wr-copy svg {
+  width: 15px;
+  height: 15px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
 .wr-copy:hover { color: var(--fg); border-color: var(--accent); }
 .wr-copy.is-done { color: var(--accent); border-color: var(--accent); }
 @media print { .wr-copy { display: none; } }
