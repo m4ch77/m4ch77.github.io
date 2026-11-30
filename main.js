@@ -1955,14 +1955,15 @@
       "여기 없는 명령어가 하나 더 있습니다. 힌트는 닉네임.":
         "There is one more command not listed here. The hint is the nickname.",
       " — 개인 허브": " — personal hub",
-      "만드는 걸 좋아합니다. 고려대학교를 나왔습니다.":
-        "I like making things. Korea University alum.",
-      "이 사이트는 다른 곳들로 가는 입구 역할을 합니다.":
-        "This site is the door to the other places.",
+      "만드는 걸 좋아합니다. 고려대학교에 재학 중입니다.":
+        "I like making things. Studying at Korea University.",
       " 로 갈 곳을, ": " lists where to go, ",
       " 로 이 페이지의 구성을 볼 수 있습니다.": " shows how this page is built.",
       " — 반갑습니다.": " — good to see you.",
       "고려대학교": "Korea University",
+      "  2025.03 ~ 재학 중": "  Mar 2025 – present",
+      "세명컴퓨터고등학교 스마트보안솔루션과": "Semyung Computer High School · Smart Security Solutions",
+      "  2021.03 ~ 2024.02 졸업": "  Mar 2021 – Feb 2024, graduated",
       "아직 없습니다.": "nothing yet.",
       " 으로 이동합니다.": " to move.",
       " 으로 이동할 수 있습니다.": " to jump there.",
@@ -1990,8 +1991,8 @@
       "여기서는 나갈 수 없습니다. 대신 ": "You cannot leave from here. Try ",
       " 를 해보세요.": " instead.",
       " 를 입력하면 목록을 볼 수 있습니다.": " lists everything.",
-      "만드는 걸 좋아하는 사람. 고려대학교 졸업.":
-        "Someone who likes making things. Korea University graduate.",
+      "만드는 걸 좋아하는 사람. 고려대학교 재학 중.":
+        "Someone who likes making things. Studying at Korea University.",
       " 로 시작하세요.": " to start.",
       "소리보다 빠르게. 화면을 보세요.": "Faster than sound. Watch the screen.",
       " 로도 됩니다.)": " works too.)",
@@ -2115,8 +2116,7 @@
         return print([
           [["m4ch77", "hl"], [" — 개인 허브", "mut"]],
           "",
-          "만드는 걸 좋아합니다. 고려대학교를 나왔습니다.",
-          "이 사이트는 다른 곳들로 가는 입구 역할을 합니다.",
+          "만드는 걸 좋아합니다. 고려대학교에 재학 중입니다.",
           "",
           [["ls", "key"], [" 로 갈 곳을, ", ""], ["sections", "key"], [" 로 이 페이지의 구성을 볼 수 있습니다.", ""]],
         ]);
@@ -2128,7 +2128,10 @@
     } });
 
     define("edu", { desc: "학력", run: function () {
-      return print([[["고려대학교", "hl"], ["  Korea University", "mut"]]]);
+      return print([
+        [["고려대학교", "hl"], ["  2025.03 ~ 재학 중", "mut"]],
+        [["세명컴퓨터고등학교 스마트보안솔루션과", "hl"], ["  2021.03 ~ 2024.02 졸업", "mut"]],
+      ]);
     } });
 
     define("timeline", { desc: "약력", run: function () {
@@ -2478,7 +2481,7 @@
       return print([
         [["m4ch77", "hl"], [" // personal hub", "mut"]],
         [["────────────────────────────", "mut"]],
-        [["만드는 걸 좋아하는 사람. 고려대학교 졸업.", ""]],
+        [["만드는 걸 좋아하는 사람. 고려대학교 재학 중.", ""]],
         "",
         [["help", "key"], [" · ", "mut"], ["ls", "key"], [" · ", "mut"], ["sections", "key"], [" 로 시작하세요.", "mut"]],
       ], { stagger: withStagger !== false });
@@ -2556,6 +2559,8 @@
       rafId = requestAnimationFrame(step);
     }
 
+    var footer = $(".footer");
+
     function settle() {
       if (animating || !wide.matches) return;
       if (now() < quietUntil) return;
@@ -2563,6 +2568,12 @@
 
       var y = window.scrollY;
       var vh = window.innerHeight;
+
+      /* 푸터가 화면에 들어와 있으면 붙이지 않습니다. 푸터에는 누를 것
+         (메일 · GitHub · LinkedIn · X)이 모여 있는데, 손을 뗀 뒤 페이지가
+         스스로 미끄러지면 링크가 포인터 밑에서 빠져나가 누르기 어렵습니다.
+         여기는 페이지 끝이라 맞춰 붙일 이유도 없습니다. */
+      if (footer && footer.getBoundingClientRect().top < vh * 0.85) return;
       var list = points();
 
       var best = -1;

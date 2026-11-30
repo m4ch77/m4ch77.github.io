@@ -283,7 +283,6 @@ export function feedPage(posts, allTags) {
     <div class="shell">
       <p class="section-kicker" data-reveal><span class="num">01</span> <span data-en="Writing">글</span></p>
       <h1 class="section-title" data-split="chars" data-split-dir="x">What I <span class="thin">Wrote</span></h1>
-      <p class="section-tagline" data-reveal data-en="Notes on what I built and what broke.">만든 것과 부서진 것에 대한 기록입니다.</p>
 
       <div class="wr-bar" data-reveal>
         <p class="wr-count">

@@ -1830,11 +1830,21 @@ button.til-cell.is-sel {
 /* 밑줄로 눌러 볼 수 있다는 걸 분명히 합니다 */
 .footer-links { display: flex; flex-wrap: wrap; gap: 0.5rem 1.8rem; }
 .footer-links a {
+  position: relative;
   display: inline-block;
   font-size: 1.02rem;
   border-bottom: 1px solid var(--line2);
   padding-bottom: 2px;
   transition: border-color var(--t-fast), color var(--t-fast);
+}
+/* 누를 수 있는 면적만 넓힙니다. 보이는 모양은 그대로입니다.
+   글자만큼만 눌리면 "X" 는 폭이 10px 이라 맞히기 어렵습니다. 사방으로
+   늘려 높이 44px 가까이, X 도 36px 폭이 되게 합니다. 링크 사이 간격
+   (1.8rem)보다 좁게 늘려서 이웃 링크와 겹치지 않습니다. */
+.footer-links a::before {
+  content: "";
+  position: absolute;
+  inset: -0.6rem -0.8rem;
 }
 .footer-links a:hover { border-color: var(--accent); }
 .footer-links a .fl-clip {
