@@ -104,4 +104,26 @@ x64도 마찬가지로 기본적으로 leave, ret을 사용한다.
 </tr>
 </table>
 # Frame Pointer, Redzone
+<table header-row="true" header-column="true">
+<colgroup>
+<col width="237">
+<col width="237">
+<col width="237">
+</colgroup>
+<tr>
+<td></td>
+<td>Redzone 있음</td>
+<td>Redzone 없음</td>
+</tr>
+<tr>
+<td>FP 있음</td>
+<td>sub rsp N 없음, 접근 \[rbp-X\]</td>
+<td>sub rsp N 있음, 접근 \[rbp-X\]</td>
+</tr>
+<tr>
+<td>FP 없음</td>
+<td>sub rsp N 없음, 접근 \[rsp-X\](음수)</td>
+<td>sub rsp N 없음, 접근 \[rsp+X\](양수)</td>
+</tr>
+</table>
 <empty-block/>
