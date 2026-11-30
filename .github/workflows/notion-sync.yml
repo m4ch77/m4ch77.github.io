@@ -38,7 +38,7 @@ env:
   NOTION_DATA_SOURCE_ID: "3b3830f6-6e3d-8002-b353-000b715858e9"
   # TIL 데이터베이스의 데이터 소스 ID (얻는 방법은 위와 같습니다).
   # 비워 두면 TIL 은 건너뛰고 글만 받습니다.
-  NOTION_TIL_DATA_SOURCE_ID: ""
+  NOTION_TIL_DATA_SOURCE_ID: "428830f6-6e3d-8085-981c-000bf56beebb"
 
 jobs:
   sync:
