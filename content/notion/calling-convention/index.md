@@ -56,7 +56,7 @@ ebp-0x18 = 0xffffd608 주소부터 끝 바이트가 41(A), 42(B), 43(C), 44(D)�
 ![logic](581fdf3d48.png)
 ![](4aee94fdfa.png)
 64bit는 32bit와 다르게 레지스터에 인자 값을 저장한다.
-rdi, rsi, rdx, rcx, r8, r9 순서로 7개까지 레지스터에 저장하며, 8개부터 32bit와 동일하게 오른쪽→왼쪽 순서로 스택에 저장한다.
+rdi, rsi, rdx, rcx, r8, r9 순서로 6개까지 레지스터에 저장하며, 7개부터 32bit와 동일하게 오른쪽→왼쪽 순서로 스택에 저장한다.
 ## call func
 ![in gdb](0cce9349be.png)
 x64도 마찬가지로 return address를 push한 것을 알 수 있다.
