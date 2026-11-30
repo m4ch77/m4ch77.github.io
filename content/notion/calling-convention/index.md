@@ -9,5 +9,17 @@ updated: 2026-11-30
 ---
 # What is Calling Convention?
 함수의 호출 및 반환에 대한 약속으로, 이번 글에서는 x86(cdecl), x64(System V ABI) 규약을 다룬다.
-간단히 caller , callee 함수 프롤로그, callee 함수 에필로그, caller 
+간단히 caller 호출 세팅, call func, callee 함수 프롤로그, callee 함수 에필로그로 구성된다.
+함수 test(”a”, ”b”, ”c”, ”d”)가 있을때, 각각 어떻게 동작하는지 살펴보자.
+# x86(cdecl)
+## caller 호출 세팅
+32bit 에서는 함수의 인자를 스택에 저장하여 
+## call func
+## callee 함수 프롤로그
+## callee 함수 에필로그
+# x64(System V) 
+## caller 호출 세팅
 <empty-block/>
+## call func
+## callee 함수 프롤로그
+## callee 함수 에필로그
