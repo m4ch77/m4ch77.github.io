@@ -102,10 +102,4 @@ x64도 마찬가지로 기본적으로 leave, ret을 사용한다.
 <td>없음</td>
 <td>있음</td>
 </tr>
-<tr>
-<td></td>
-<td></td>
-<td></td>
-</tr>
 </table>
-<empty-block/>
