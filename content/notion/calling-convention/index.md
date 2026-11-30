@@ -47,6 +47,8 @@ push한 인수들을 ebp를 기준으로 계산하여 레지스터에 담은 후
 ebp-0x18 = 0xffffd608 주소부터 끝 바이트가 41(A), 42(B), 43(C), 44(D)으로 잘 담긴 것을 볼 수 있다.
 이 값들을 callee에서 사용한다.
 ## callee 함수 에필로그
+![in gdb](48477deeed.png)
+함수가 끝날때는 `add esp 0x20`으로 사용했던 지역변수 공간을 없애주고, 추가한 ebx 값과 ebp 값을 pop하여 레지스터에 저장한다.<br>남은 ret 명령어로 
 <empty-block/>
 # x64(System V)
 ## caller 호출 세팅
