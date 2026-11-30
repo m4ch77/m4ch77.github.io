@@ -8,5 +8,5 @@ updated: 2026-11-30
 # 원본: https://app.notion.com/p/x86-x64-System-V-ABI-428830f66e3d80ea9730f238b3c1fa63
 ---
 # What is Calling Convention?
-함수를 호출할때 작동하는 규약으로, 54
-# CDECL
+함수의 호출 및 반환에 대한 약속으로, 이번 글에서는 x86(cdecl), x64(System V ABI) 규약을 다룬다.
+# x
