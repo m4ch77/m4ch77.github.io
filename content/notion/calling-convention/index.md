@@ -9,4 +9,5 @@ updated: 2026-11-30
 ---
 # What is Calling Convention?
 함수의 호출 및 반환에 대한 약속으로, 이번 글에서는 x86(cdecl), x64(System V ABI) 규약을 다룬다.
-# x
+간단히 caller , callee 함수 프롤로그, callee 함수 에필로그, caller 
+<empty-block/>
