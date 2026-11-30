@@ -62,7 +62,12 @@ x64도 마찬가지로 return address를 push한 것을 알 수 있다.
 ![](97eb4bba35.png)
 해당 코드도 `push rbp`, `mov rbp rsp`,로 caller의 rbp를 저장하고, callee의 rbp를 저장한다.
 하지만 이 함수는 sub를 통해 변수 공간을 생성하지 않는다. 왜 그럴까?
-레드존이라는 기능 때문이다. System V AMD64 ABI에서는 128바이트 이하 leaf 함수(아무것도 홀출)
+### Redzone
+레드존이라는 기능 때문이다. System V AMD64 ABI에서는 rsp아래 128바이트를 leaf 함수(아무것도 호출하지 않는 함수)가 마음껏 사용할 수 있는 기능이 있다.
+이 기능을 사용하면 rsp를 움직이지 않고, sub 명령도 필요 없으며, 
+이 기능은 두 조건을 만족해야만 사용할 수 있는데,
+- leaf 함수여야 한다.(외부 함수도 호출하면 안됨)
+- 사용하는 전역 변수의 크기가 128바이트보다 작거나 같아야 한다.
 <empty-block/>
 <empty-block/>
 <empty-block/>
