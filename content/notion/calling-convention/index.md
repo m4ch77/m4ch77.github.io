@@ -28,6 +28,8 @@ int main() {
 ![](80d0304b3d.png)
 오른쪽→왼쪽 인자 순서로 push하여 esp가 첫 번째 인자를 가리키도록 한다.
 ## call func
+![](643909a032.png)
+함수 호출시 다음 코드를 실행할 zhe의 주소를 push하여 저장한다. (해당 행동까지 caller의 영역이다.)
 ## callee 함수 프롤로그
 ## callee 함수 에필로그
 # x64(System V) 
