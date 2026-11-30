@@ -39,7 +39,7 @@ int main() {
 ![in gdb](e11519024b.png)
 함수가 호출되면, 현재 ebp 값은 caller의 ebp 값으로, sfp에 저장하기 위해 `push ebp`, push시에 esp 값이 callee의 ebp 위치이기 때문에 `mov ebp, esp`로 ebp에 callee ebp를 저장한다.
 `push ebx`는 callee-saved 레지스터로, callee가 맘대로 값을 바꿀 수 없는 레지스터이기에 사용하기 전에 스택에 값을 저장하는 과정이다.
-이후, 선언한 지역변수 및 인자를 저장하기 위해 버퍼 크기 0x10, 인자 합 크기 0x10을 합쳐 `sub esp, 20h`로 공간을 생성한다.
+이후, 선언한 지역변수 및 인자를 저장하기 위해 버퍼 크기 0x10, 인자 합 크기 0x10을 합쳐 `sub esp, 0x20`으로 공간을 생성한다.
 ![in gdb](5fe1349e37.png)
 ![logic](03b9d2ba0d.png)
 push한 인수들을 ebp를 기준으로 계산하여 레지스터에 담은 후, 해당 값들을 sub ebp로 계산하여 생성한 공간에 저장한다. (ebp+8부터 시작하는 이유는 ebp 밑에 sfp, return이 있기에 8바이트를 더해야 ‘A’ 위치)
@@ -48,11 +48,11 @@ ebp-0x18 = 0xffffd608 주소부터 끝 바이트가 41(A), 42(B), 43(C), 44(D)�
 이 값들을 callee에서 사용한다.
 ## callee 함수 에필로그
 ![in gdb](48477deeed.png)
-함수가 끝날때는 `add esp 0x20`으로 사용했던 지역변수 공간을 없애주고, 추가한 ebx 값과 ebp 값을 pop하여 레지스터에 저장한다.<br>남은 ret 명령어로 
-<empty-block/>
+함수가 끝날때는 `add esp 0x20`으로 사용했던 지역변수 공간을 없애주고, 추가한 ebx 값과 ebp 값을 pop하여 레지스터에 저장한다.<br>남은 return address를 ret 명령어로 실행시켜 함수 호출 다음 코드의 주소로 이동한다.
 # x64(System V)
 ## caller 호출 세팅
-<empty-block/>
+64bit는 32bit와 다르게 레지스터에 인자 값을 저장한다.
+rdi, rsi, rdx, rcx, r8, r9 순서로 7개까지 레지스터에 저장하며, 8개부터 32bit와 동일하게 오른쪽→왼쪽 순서로 스택에 저장한다.
 ## call func
 ## callee 함수 프롤로그
 ## callee 함수 에필로그
