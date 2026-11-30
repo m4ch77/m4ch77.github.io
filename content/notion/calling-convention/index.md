@@ -80,4 +80,27 @@ x64도 마찬가지로 return address를 push한 것을 알 수 있다.
 <empty-block/>
 이번 코드에서는 sub rbp 계산을 하지 않고 rsp가 rbp 역할을 했기에 `mov rsp rbp`명령없이 `pop rbp`로 caller rbp를 가져오고 남은 return address로 돌아간다.
 x64도 마찬가지로 기본적으로 leave, ret을 사용한다.
+# x86(cdecl) vs x64(System V) 차이
+<table>
+<colgroup>
+<col width="237">
+<col width="237">
+<col width="237">
+</colgroup>
+<tr>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</table>
 <empty-block/>
