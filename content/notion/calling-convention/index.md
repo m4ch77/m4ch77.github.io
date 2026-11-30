@@ -59,4 +59,8 @@ rdi, rsi, rdx, rcx, r8, r9 순서로 7개까지 레지스터에 저장하며, 8�
 ![in gdb](0cce9349be.png)
 x64도 마찬가지로 return address를 push한 것을 알 수 있다.
 ## callee 함수 프롤로그
+![](97eb4bba35.png)
+해당 코드도 push rbp, mov rbp rsp,
+<empty-block/>
+<empty-block/>
 ## callee 함수 에필로그
