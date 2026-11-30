@@ -1090,7 +1090,8 @@
   })();
 
   /* ══ 11 TIL ─ 잔디 · 숫자 · 날짜 ═══════════════════════
-     기록은 HTML 의 data-til="YYYY-MM-DD" 하나만 보고 만듭니다. */
+     기록은 HTML 의 data-til="YYYY-MM-DD" 하나만 보고 만듭니다.
+     블로그 글 행에는 data-til-weight 가 붙어 잔디가 더 진해집니다. */
   (function til() {
     var items = $$("[data-til]");
     if (!items.length) return;
@@ -1108,12 +1109,20 @@
       return d.getFullYear() + "-" + pad2(d.getMonth() + 1) + "-" + pad2(d.getDate());
     }
 
+    /* counts  하루에 몇 건인지 (숫자·필터가 씁니다)
+       weight  잔디 농도. 블로그 글은 data-til-weight="2" 라서 TIL 한 줄보다
+               진하게 칠해집니다. 칸 색은 가중치 합으로 정합니다.
+       posts   그중 글이 몇 편인지 (쪽지에 나눠 보여줍니다) */
     var counts = {};
+    var weight = {};
+    var posts = {};
     items.forEach(function (li) {
       var d = parse(li.getAttribute("data-til"));
       if (!d) return;
       var k = key(d);
       counts[k] = (counts[k] || 0) + 1;
+      weight[k] = (weight[k] || 0) + (Number(li.getAttribute("data-til-weight")) || 1);
+      if (li.classList.contains("is-post")) posts[k] = (posts[k] || 0) + 1;
 
       var timeEl = $(".til-date", li);
       if (timeEl && !timeEl.textContent.trim()) {
@@ -1150,12 +1159,29 @@
       if (!picked) lockListHeight();
     }), { passive: true });
 
+    /* 한 섹션은 한 화면이라(design.md 1절), 기본 목록은 최근 몇 건만
+       보여줍니다. 지난 기록은 잔디에서 그날을 눌러 봅니다. */
+    var RECENT = 6;
+    // 목록은 빌드가 최신순으로 써 둡니다. 앞의 몇 건만 남깁니다.
+    // (JS 가 없으면 전부 보입니다. 그쪽이 안 보이는 것보다 낫습니다)
+    items.forEach(function (li, i) { li.hidden = i >= RECENT; });
+
+    // "TIL 2 · 글 1" — 쪽지와 필터 줄에 같이 씁니다.
+    function breakdown(k) {
+      var p = posts[k] || 0;
+      var n = (counts[k] || 0) - p;
+      var parts = [];
+      if (n) parts.push(t("TIL " + n, n + " TIL"));
+      if (p) parts.push(t("글 " + p, p + (p === 1 ? " post" : " posts")));
+      return parts.join(" · ");
+    }
+
     function applyPick(k) {
       picked = k || null;
       quietHeader(700); // 목록이 바뀌는 순간 헤더가 내려오지 않게
 
-      items.forEach(function (li) {
-        li.hidden = !!picked && li.getAttribute("data-til") !== picked;
+      items.forEach(function (li, i) {
+        li.hidden = picked ? li.getAttribute("data-til") !== picked : i >= RECENT;
       });
 
       $$("button.til-cell").forEach(function (b) {
@@ -1171,10 +1197,7 @@
             fDate.setAttribute("datetime", picked);
             fDate.textContent = picked.replace(/-/g, ".");
           }
-          if (fCount) {
-            var n = counts[picked] || 0;
-            fCount.textContent = t("· 기록 " + n + "개", "· " + n + (n === 1 ? " note" : " notes"));
-          }
+          if (fCount) fCount.textContent = "· " + breakdown(picked);
         }
       }
     }
@@ -1249,7 +1272,7 @@
         var label = k.replace(/-/g, ".");
         var dayLabel = label + " " + DOW[day.getDay()];
         var cls = "til-cell";
-        if (c) cls += " lv" + Math.min(3, c);
+        if (c) cls += " lv" + Math.min(3, weight[k] || c);
         if (day > today) cls += " is-future";
 
         var cell;
@@ -1259,13 +1282,10 @@
           cell.setAttribute("data-date", k);
           cell.setAttribute("aria-pressed", "false");
           cell.setAttribute("aria-label", t(
-            label + " 기록 " + c + "개만 보기",
-            "Show only " + label + " (" + c + ")"
+            label + " 기록만 보기 (" + breakdown(k) + ")",
+            "Show only " + label + " (" + breakdown(k) + ")"
           ));
-          cell.setAttribute("data-tip", t(
-            dayLabel + " · 기록 " + c + "개",
-            dayLabel + " · " + c + (c === 1 ? " note" : " notes")
-          ));
+          cell.setAttribute("data-tip", dayLabel + " · " + breakdown(k));
           cell.addEventListener("click", function () {
             applyPick(picked === k ? null : k);
           });

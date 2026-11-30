@@ -457,6 +457,74 @@ ${items}
    아니라 일이 되므로 짧게 둡니다. 전체는 /writing 에 있습니다. */
 const HUB_POSTS = 5;
 
+/* ── TIL 목록 ────────────────────────────────────────────
+   Notion 의 TIL 한 줄과 블로그 글을 날짜순으로 한 목록에 섞습니다.
+
+     TIL   태그 + 문장. 잔디 가중치 1
+     글    "글" 표시 + 제목 + 요약 미리보기, 누르면 글로 갑니다. 가중치 2
+
+   가중치는 잔디 색 농도에만 씁니다(data-til-weight). 숫자(연속·최근 7일·
+   전체)는 가중치 없이 한 건을 한 건으로 셉니다. main.js 11 이 읽습니다. */
+const TIL_POST_WEIGHT = 2;
+
+function tilText(segments) {
+  return (segments || [])
+    .map((s) => {
+      let h = esc(s.text);
+      if (s.code) h = `<code>${h}</code>`;
+      if (s.bold) h = `<strong>${h}</strong>`;
+      if (s.italic) h = `<em>${h}</em>`;
+      if (s.strike) h = `<s>${h}</s>`;
+      if (s.href) h = `<a href="${esc(s.href)}" target="_blank" rel="noopener noreferrer">${h}</a>`;
+      return h;
+    })
+    .join("");
+}
+
+export function tilItems(tils, posts) {
+  const rows = [
+    ...tils.map((t) => ({ kind: "til", date: t.date, t })),
+    ...posts.map((p) => ({ kind: "post", date: p.date, p })),
+  ];
+  // 최신이 위로. 같은 날이면 글을 위에 둡니다(더 큰 기록이라서).
+  // 같은 종류끼리는 원래 순서를 지킵니다(sort 는 안정 정렬입니다).
+  rows.sort((a, b) =>
+    a.date === b.date
+      ? (a.kind === "post" ? 0 : 1) - (b.kind === "post" ? 0 : 1)
+      : a.date < b.date ? 1 : -1,
+  );
+
+  return rows
+    .map((r) => {
+      const d = esc(r.date);
+      if (r.kind === "post") {
+        const p = r.p;
+        return `
+        <li class="til-item is-post" data-til="${d}" data-til-weight="${TIL_POST_WEIGHT}" data-reveal>
+          <time class="til-date" datetime="${d}"></time>
+          <a class="til-post" href="/writing/${esc(p.slug)}" data-cursor-label="읽기" data-cursor-label-en="Read">
+            <span class="til-kind" data-en="Post">글</span>
+            <span class="til-post-main">
+              <span class="til-post-title">${esc(p.title)}</span>
+              ${p.summary ? `<span class="til-post-excerpt">${esc(p.summary)}</span>` : ""}
+            </span>
+            <svg class="til-post-go" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5"/></svg>
+          </a>
+        </li>`;
+      }
+      const t = r.t;
+      const tags = (t.tags || []).map((g) => `<span class="til-tag">${esc(g)}</span>`).join("");
+      return `
+        <li class="til-item" data-til="${d}" data-reveal>
+          <time class="til-date" datetime="${d}"></time>
+          <span class="til-body">
+            ${tags}<span class="til-text">${tilText(t.text)}</span>
+          </span>
+        </li>`;
+    })
+    .join("");
+}
+
 export function hubCards(posts) {
   const cards = posts
     .slice(0, HUB_POSTS)

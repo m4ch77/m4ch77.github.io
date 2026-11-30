@@ -384,14 +384,27 @@
         <!-- build:posts:start -->
 
           <li class="bcard" data-reveal="slide">
-            <a class="bcard-hit" href="/writing/cat-jump" data-cursor-label="읽기" data-cursor-label-en="Read" data-cursor-box>
+            <a class="bcard-hit" href="/writing/basic-exploitation-000" data-cursor-label="읽기" data-cursor-label-en="Read" data-cursor-box>
               <span class="bcard-media">
                 <img src="assets/cover-01.svg" alt="" width="960" height="600" loading="lazy" decoding="async">
               </span>
               <span class="bcard-body">
+                <span class="bcard-meta"><span class="bcard-date">2026.11.29</span><i>·</i><span>3<span data-en="min">분</span></span></span>
+                <span class="bcard-title">basic_exploitation_000</span>
+                <span class="bcard-excerpt">0x80 크기의 버퍼를 생성하고 해당 버퍼의 주소를 출력해준다. 출력 후 버퍼에 최대 141 길이의 문자열을 입력 받을 수 있다. 해당 프로그램에는 보호기법이 걸려있지 않다. 해당 프로그램은 버퍼 크기보다 더 많은 입력값을 받아 bof가 발생하며, 카나리가 없어 리턴 값을 조작할 수…</span>
+                <span class="wr-tags"><span class="tag">#Wargame</span></span>
+              </span>
+            </a>
+          </li>
+          <li class="bcard" data-reveal="slide">
+            <a class="bcard-hit" href="/writing/cat-jump" data-cursor-label="읽기" data-cursor-label-en="Read" data-cursor-box>
+              <span class="bcard-media">
+                <img src="assets/cover-02.svg" alt="" width="960" height="600" loading="lazy" decoding="async">
+              </span>
+              <span class="bcard-body">
                 <span class="bcard-meta"><span class="bcard-date">2026.11.27</span><i>·</i><span>4<span data-en="min">분</span></span></span>
                 <span class="bcard-title">cat_jump</span>
-                <span class="bcard-excerpt">rand() 함수의 seed를 time(NULL)로 지정하고 rand() 값을 2로 나누어 장애물의 위치를 0또는 1로 값을 정ㅎ한 뒤에 왼쪽 점프를 h, 오른쪽 점프를 l로 입력받는다. 캣닢이 있으면 장애물이 있더라도 넘어가며, 아까 구한 장애물 값과 비교하여 해당 방향에 장애물이…</span>
+                <span class="bcard-excerpt">rand() 함수의 seed를 time(NULL)로 지정하고 rand() 값을 2로 나누어 장애물의 위치를 0또는 1로 값을 정한 뒤에 왼쪽 점프를 h, 오른쪽 점프를 l로 입력받는다. 캣닢이 있으면 장애물이 있더라도 넘어가며, 아까 구한 장애물 값과 비교하여 해당 방향에 장애물이…</span>
                 <span class="wr-tags"><span class="tag">#Wargame</span></span>
               </span>
             </a>
@@ -399,7 +412,7 @@
           <li class="bcard" data-reveal="slide">
             <a class="bcard-hit" href="/writing/sane-env" data-cursor-label="읽기" data-cursor-label-en="Read" data-cursor-box>
               <span class="bcard-media">
-                <img src="assets/cover-02.svg" alt="" width="960" height="600" loading="lazy" decoding="async">
+                <img src="assets/cover-03.svg" alt="" width="960" height="600" loading="lazy" decoding="async">
               </span>
               <span class="bcard-body">
                 <span class="bcard-meta"><span class="bcard-date">2026.11.19</span><i>·</i><span>3<span data-en="min">분</span></span></span>
@@ -412,7 +425,7 @@
           <li class="bcard" data-reveal="slide">
             <a class="bcard-hit" href="/writing/out-of-bound" data-cursor-label="읽기" data-cursor-label-en="Read" data-cursor-box>
               <span class="bcard-media">
-                <img src="assets/cover-03.svg" alt="" width="960" height="600" loading="lazy" decoding="async">
+                <img src="assets/cover-04.svg" alt="" width="960" height="600" loading="lazy" decoding="async">
               </span>
               <span class="bcard-body">
                 <span class="bcard-meta"><span class="bcard-date">2026.11.17</span><i>·</i><span>2<span data-en="min">분</span></span></span>
@@ -444,15 +457,17 @@
   </section>
 
   <!-- ══ 05 · TIL — 매일 한 줄씩 쌓는 칸 ═════════════════
-       기록을 추가하는 방법: 아래 til-list 맨 위에 <li> 하나를 더합니다.
-       data-til 의 날짜만 맞으면 잔디(히트맵)와 숫자는 자동으로 갱신됩니다. -->
+       목록은 빌드가 채웁니다(build:til 표시 사이). 손으로 고치지 마세요.
+         · TIL 한 줄   Notion 의 "TIL 관리" DB → content/til.json
+         · 블로그 글   content/ 의 글 (미리보기 + 바로가기, 잔디 가중치 2)
+       잔디(히트맵)와 숫자는 main.js 가 각 행의 data-til 날짜로 만듭니다. -->
   <section class="section til" id="til" data-surface="2" data-section="TIL" data-section-en="TIL">
     <div class="shell">
       <div class="sec-head">
         <div>
           <p class="section-kicker" data-reveal><span class="num">03</span> TIL</p>
           <h2 class="section-title" data-split="chars">Today I <span class="thin">Learned</span></h2>
-          <p class="section-tagline" data-reveal data-en="One line for what I learn each day.">매일 배운 것을 한 줄로 남깁니다.</p>
+          <p class="section-tagline" data-reveal data-en="One line for what I learn each day, a post when it runs long.">매일 배운 것을 한 줄로, 길어지면 글로 남깁니다.</p>
         </div>
 
         <dl class="til-stats" data-reveal>
@@ -491,36 +506,52 @@
         <button class="tf-clear" type="button" id="til-filter-clear" data-en="Show all">전체 보기</button>
       </p>
 
-      <ol class="til-list" id="til-list">
-        <li class="til-item" data-til="2026-08-01" data-reveal>
-          <time class="til-date" datetime="2026-08-01"></time>
-          <span class="til-body">
-            <span class="til-tag">CSS</span>
-            <span class="til-text" data-en="Scroll snap type goes on the container, snap points on the children. Sections taller than the viewport must opt out, or their inside becomes unreachable.">스크롤 스냅은 컨테이너에 종류를 걸고 자식에 지점을 건다. 화면보다 긴 섹션은 스냅에서 빼야 안쪽이 갇히지 않는다.</span>
-          </span>
+      <ol class="til-list" id="til-list"><!-- build:til:start -->
+        <li class="til-item is-post" data-til="2026-11-29" data-til-weight="2" data-reveal>
+          <time class="til-date" datetime="2026-11-29"></time>
+          <a class="til-post" href="/writing/basic-exploitation-000" data-cursor-label="읽기" data-cursor-label-en="Read">
+            <span class="til-kind" data-en="Post">글</span>
+            <span class="til-post-main">
+              <span class="til-post-title">basic_exploitation_000</span>
+              <span class="til-post-excerpt">0x80 크기의 버퍼를 생성하고 해당 버퍼의 주소를 출력해준다. 출력 후 버퍼에 최대 141 길이의 문자열을 입력 받을 수 있다. 해당 프로그램에는 보호기법이 걸려있지 않다. 해당 프로그램은 버퍼 크기보다 더 많은 입력값을 받아 bof가 발생하며, 카나리가 없어 리턴 값을 조작할 수…</span>
+            </span>
+            <svg class="til-post-go" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5"/></svg>
+          </a>
         </li>
-        <li class="til-item" data-til="2026-07-31" data-reveal>
-          <time class="til-date" datetime="2026-07-31"></time>
-          <span class="til-body">
-            <span class="til-tag">CSS</span>
-            <span class="til-text" data-en="100vw includes the scrollbar. To line something up with the screen edge, measure clientWidth instead.">100vw 는 스크롤바를 포함한다. 화면 끝에 무언가를 맞출 때는 clientWidth 를 재는 편이 안전하다.</span>
-          </span>
+        <li class="til-item is-post" data-til="2026-11-27" data-til-weight="2" data-reveal>
+          <time class="til-date" datetime="2026-11-27"></time>
+          <a class="til-post" href="/writing/cat-jump" data-cursor-label="읽기" data-cursor-label-en="Read">
+            <span class="til-kind" data-en="Post">글</span>
+            <span class="til-post-main">
+              <span class="til-post-title">cat_jump</span>
+              <span class="til-post-excerpt">rand() 함수의 seed를 time(NULL)로 지정하고 rand() 값을 2로 나누어 장애물의 위치를 0또는 1로 값을 정한 뒤에 왼쪽 점프를 h, 오른쪽 점프를 l로 입력받는다. 캣닢이 있으면 장애물이 있더라도 넘어가며, 아까 구한 장애물 값과 비교하여 해당 방향에 장애물이…</span>
+            </span>
+            <svg class="til-post-go" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5"/></svg>
+          </a>
         </li>
-        <li class="til-item" data-til="2026-07-30" data-reveal>
-          <time class="til-date" datetime="2026-07-30"></time>
-          <span class="til-body">
-            <span class="til-tag">a11y</span>
-            <span class="til-text" data-en="Where a color token is undefined, color falls back to the browser default. In dark mode that is white, so it vanishes on a light surface.">색 토큰이 정의되지 않은 자리에서 color 는 브라우저 기본값으로 떨어진다. 다크 모드에서는 그게 흰색이라 밝은 배경에서 사라진다.</span>
-          </span>
+        <li class="til-item is-post" data-til="2026-11-19" data-til-weight="2" data-reveal>
+          <time class="til-date" datetime="2026-11-19"></time>
+          <a class="til-post" href="/writing/sane-env" data-cursor-label="읽기" data-cursor-label-en="Read">
+            <span class="til-kind" data-en="Post">글</span>
+            <span class="til-post-main">
+              <span class="til-post-title">sane-env</span>
+              <span class="til-post-excerpt">switch case 1번인 1. set environment variable 코드 구조는 name, value를 입력받아 setenv() 함수로 환경 변수를 등록하는 과정이다. (10은 줄바꿈으로, 마지막 글자가 개행이면 null로 바꿔주는 코드이다.) 2번의 2. unset…</span>
+            </span>
+            <svg class="til-post-go" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5"/></svg>
+          </a>
         </li>
-        <li class="til-item" data-til="2026-07-28" data-reveal>
-          <time class="til-date" datetime="2026-07-28"></time>
-          <span class="til-body">
-            <span class="til-tag">JS</span>
-            <span class="til-text" data-en="With scroll-behavior: smooth on, a hand-rolled scrollTo animation fights the browser. Drop it to auto while animating.">scroll-behavior: smooth 가 켜져 있으면 scrollTo 로 만든 애니메이션과 싸운다. 직접 굴릴 때는 auto 로 잠깐 내려야 한다.</span>
-          </span>
+        <li class="til-item is-post" data-til="2026-11-17" data-til-weight="2" data-reveal>
+          <time class="til-date" datetime="2026-11-17"></time>
+          <a class="til-post" href="/writing/out-of-bound" data-cursor-label="읽기" data-cursor-label-en="Read">
+            <span class="til-kind" data-en="Post">글</span>
+            <span class="til-post-main">
+              <span class="til-post-title">out_of_bound</span>
+              <span class="til-post-excerpt">전역 변수에서 name(16바이트), command(포인터 변수로 40바이트)로 구성되어 있고, main 함수에서 name을 read로 입력받고 idx를 입력받아 해당 인덱스의 저장된 주소의 명령어를 system()으로 실행하는 구조이다. 문제의 이름과 같이 입력받은 idx를 검사하지…</span>
+            </span>
+            <svg class="til-post-go" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5"/></svg>
+          </a>
         </li>
-      </ol>
+        <!-- build:til:end --></ol>
     </div>
   </section>
 

@@ -25,7 +25,7 @@ import {
   readingMinutes,
   excerptFrom,
 } from "./markdown.mjs";
-import { feedPage, postPage, rss, hubCards } from "./templates.mjs";
+import { feedPage, postPage, rss, hubCards, tilItems } from "./templates.mjs";
 import * as notion from "./notion.mjs";
 import { readImageSizes } from "./images.mjs";
 
@@ -285,6 +285,46 @@ async function injectHub(posts) {
   return false;
 }
 
+/* ── 3b. 허브 TIL 목록 ──────────────────────────────────
+   content/til.json(Notion 동기화가 씁니다)과 글 목록을 합쳐 index.html 의
+   build:til 표시 사이를 갈아치웁니다. til.json 이 없으면 글만 들어갑니다. */
+async function loadTil() {
+  const file = path.join(ROOT, "content", "til.json");
+  if (!existsSync(file)) return [];
+  try {
+    const items = JSON.parse(await readFile(file, "utf8")).items;
+    return Array.isArray(items)
+      ? items.filter((t) => t && DATE_OK.test(String(t.date)) && Array.isArray(t.text) && t.text.length)
+      : [];
+  } catch {
+    // 깨진 파일로 빈 TIL 을 내보내지 않습니다. 멈추면 동기화가 이 상태를
+    // 커밋하지 않습니다.
+    console.error("\n중단합니다. content/til.json 을 읽을 수 없습니다. git 에서 되돌리거나 지운 뒤 다시 동기화하세요.\n");
+    process.exit(1);
+  }
+}
+
+async function injectTil(tils, posts) {
+  const file = path.join(ROOT, "index.html");
+  const START = "<!-- build:til:start -->";
+  const END = "<!-- build:til:end -->";
+
+  let html = await readFile(file, "utf8");
+  const a = html.indexOf(START);
+  const b = html.indexOf(END);
+  if (a === -1 || b === -1 || b < a) {
+    say("  index.html 에 build:til 표시가 없어 TIL 은 건드리지 않았습니다.");
+    return false;
+  }
+
+  const next = html.slice(0, a + START.length) + tilItems(tils, posts) + "\n        " + html.slice(b);
+  if (next !== html) {
+    await writeFile(file, next);
+    return true;
+  }
+  return false;
+}
+
 /* ── 4. 메인 ────────────────────────────────────────────── */
 async function main() {
   say("▸ 글 읽기");
@@ -377,6 +417,10 @@ async function main() {
 
   const injected = await injectHub(posts);
   say(`  허브 캐러셀 ${injected ? "갱신" : "그대로"}`);
+
+  const tils = await loadTil();
+  const tilChanged = await injectTil(tils, posts);
+  say(`  허브 TIL ${tils.length}개 + 글 ${posts.length}편 ${tilChanged ? "갱신" : "그대로"}`);
 
   // 결과 요약
   const files = [];

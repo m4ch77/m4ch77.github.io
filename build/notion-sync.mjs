@@ -39,6 +39,9 @@ const SLUG_MAP = path.join(ROOT, "content", "slug-map.json");
 
 const TOKEN = process.env.NOTION_TOKEN || "";
 const SOURCE = process.env.NOTION_DATA_SOURCE_ID || "";
+/* TIL 데이터베이스. 비어 있으면 TIL 은 건너뛰고 글만 받습니다. */
+const TIL_SOURCE = process.env.NOTION_TIL_DATA_SOURCE_ID || "";
+const TIL_OUT = path.join(ROOT, "content", "til.json");
 const DRY = process.argv.includes("--dry-run");
 
 const API = "https://api.notion.com/v1";
@@ -122,11 +125,11 @@ async function notion(pathname, init = {}, { soft = false } = {}) {
 }
 
 /* ── 1. 발행된 글 목록 ─────────────────────────────────── */
-async function listPosts() {
+async function listPosts(source = SOURCE) {
   /* 주신 ID 가 "데이터 소스" 인지 "데이터베이스" 인지에 따라 엔드포인트가
      다릅니다. 어느 쪽인지 물어보는 대신 데이터 소스로 먼저 시도하고,
      아니면 데이터베이스로 넘어갑니다. 어느 쪽으로 통했는지 찍어 둡니다. */
-  let endpoint = `/data_sources/${SOURCE}/query`;
+  let endpoint = `/data_sources/${source}/query`;
 
   const probe = await notion(endpoint, {
     method: "POST",
@@ -134,7 +137,7 @@ async function listPosts() {
   }, { soft: true });
 
   if (probe.__error) {
-    const fallback = `/databases/${SOURCE}/query`;
+    const fallback = `/databases/${source}/query`;
     const probe2 = await notion(fallback, {
       method: "POST",
       body: JSON.stringify({ page_size: 1 }),
@@ -329,6 +332,100 @@ function frontmatter(meta) {
   return lines.join("\n");
 }
 
+/* ── 5. TIL ─────────────────────────────────────────────
+   TIL 은 한 줄짜리라 본문을 받지 않습니다. **행의 제목 칸이 곧 문장**
+   입니다. 속성만 읽어 content/til.json 하나로 씁니다.
+
+   필요한 DB 속성
+     이름(제목)  제목        문장. 칸 이름은 무엇이든 됩니다
+     날짜        날짜        비우면 행을 만든 날을 씁니다
+     태그        선택·다중   비워도 됩니다
+     발행        체크박스     있으면 켠 행만 나갑니다. 칸이 없으면 전부 나갑니다
+
+   제목 칸 안의 `코드`·굵게·기울임·링크는 그대로 살립니다. */
+function richSegments(rich) {
+  return (rich || [])
+    .map((r) => {
+      const seg = { text: r.plain_text || "" };
+      const a = r.annotations || {};
+      if (a.code) seg.code = true;
+      if (a.bold) seg.bold = true;
+      if (a.italic) seg.italic = true;
+      if (a.strikethrough) seg.strike = true;
+      const href = r.href || r.text?.link?.url;
+      if (href && /^https?:\/\//i.test(href)) seg.href = href;
+      return seg;
+    })
+    .filter((s) => s.text);
+}
+
+async function syncTil() {
+  say("\n▸ Notion 에서 TIL 받기");
+
+  /* TIL 을 못 읽어도 글 동기화까지 멈추면 안 됩니다. listPosts 는 실패하면
+     프로세스를 끝내므로, 먼저 조용히 두드려 보고 안 되면 건너뜁니다.
+     (기존 til.json 은 그대로 둡니다. 빈 목록으로 덮지 않습니다) */
+  const body = JSON.stringify({ page_size: 1 });
+  const ok = async (p) => !(await notion(p, { method: "POST", body }, { soft: true })).__error;
+  if (!(await ok(`/data_sources/${TIL_SOURCE}/query`)) && !(await ok(`/databases/${TIL_SOURCE}/query`))) {
+    // 실패 코드로 끝내지 않습니다. 끝내면 워크플로가 멈춰 글까지 커밋되지
+    // 않습니다. 대신 Actions 화면에 노란 경고로 남깁니다.
+    console.log(
+      "::warning::TIL 데이터베이스를 읽지 못해 건너뜁니다. " +
+        "ID 가 맞는지(DB → ··· → 데이터 소스 관리), TIL DB 를 통합에 연결했는지(DB → ··· → 연결) 확인하세요.",
+    );
+    return;
+  }
+
+  const pages = await listPosts(TIL_SOURCE);
+
+  const items = [];
+  const problems = [];
+
+  for (const page of pages) {
+    const props = page.properties || {};
+    // 제목 칸은 이름 대신 종류로 찾습니다. "Name" 이든 "이름" 이든 됩니다.
+    const titleProp = Object.values(props).find((p) => p?.type === "title");
+    const segments = richSegments(titleProp?.title);
+    if (!segments.length) continue; // 빈 행 (Notion 이 미리 만들어 두는 줄)
+
+    const pub = pick(props, FIELD.published);
+    if (pub && pub.type === "checkbox" && !readCheck(pub)) continue;
+
+    const date =
+      readDate(pick(props, FIELD.date)) ||
+      (page.created_time ? page.created_time.slice(0, 10) : null);
+    if (!date) {
+      problems.push(`TIL "${segments.map((s) => s.text).join("")}" — 날짜가 없습니다.`);
+      continue;
+    }
+
+    items.push({
+      id: page.id,
+      date,
+      tags: readTags(pick(props, FIELD.tags)),
+      text: segments,
+    });
+  }
+
+  // 최신이 위로. 같은 날은 만든 순서의 반대(나중에 쓴 것이 위)로 둡니다.
+  const created = new Map(pages.map((p) => [p.id, p.created_time || ""]));
+  items.sort((a, b) =>
+    a.date === b.date
+      ? String(created.get(b.id)).localeCompare(String(created.get(a.id)))
+      : b.date.localeCompare(a.date),
+  );
+
+  // 한 줄이 이상해도 나머지 TIL 과 글은 나가야 하므로 경고만 남깁니다.
+  for (const p of problems) console.log("::warning::" + p);
+
+  if (!DRY) {
+    await mkdir(path.dirname(TIL_OUT), { recursive: true });
+    await writeFile(TIL_OUT, JSON.stringify({ items }, null, 2) + "\n");
+  }
+  say(`  ${DRY ? "[미리보기] " : ""}TIL ${items.length}개`);
+}
+
 /* ── 메인 ───────────────────────────────────────────────── */
 async function main() {
   if (!TOKEN) die("NOTION_TOKEN 이 없습니다. GitHub Secrets 에 등록하세요.");
@@ -438,6 +535,9 @@ async function main() {
     `\n${DRY ? "[미리보기] " : ""}글 ${written}편, 그림 ${assets}개.` +
       ` 주소 대응표 next=${map.next}`,
   );
+
+  if (TIL_SOURCE) await syncTil();
+  else say("\n  (NOTION_TIL_DATA_SOURCE_ID 가 없어 TIL 은 건너뜁니다)");
 }
 
 main().catch((e) => {
