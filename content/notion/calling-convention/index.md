@@ -39,7 +39,7 @@ int main() {
 ![in gdb](e11519024b.png)
 함수가 호출되면, 현재 ebp 값은 caller의 ebp 값으로, sfp에 저장하기 위해 `push ebp`, push시에 esp 값이 callee의 ebp 위치이기 때문에 `mov ebp, esp`로 ebp에 callee ebp를 저장한다.
 `push ebx`는 callee-saved 레지스터로, callee가 맘대로 값을 바꿀 수 없는 레지스터이기에 사용하기 전에 스택에 값을 저장하는 과정이다.
-<empty-block/>
+이후, 선언한 지역변수 및 인자를 저장하기 위해 버퍼 크기 0x10, 인자 합 크기 0x10을 합쳐 `sub esp, 20h`로 공간을 생성한다.
 <empty-block/>
 <empty-block/>
 ## callee 함수 에필로그
