@@ -30,10 +30,13 @@ int main() {
 오른쪽→왼쪽 인자 순서로 push하여 esp가 첫 번째 인자를 가리키도록 한다.
 ## call func
 ![logic](643909a032.png)
+![in gdb](d25682d0bb.png)
 함수 호출시, 함수가 끝나고 실행할 다음 코드의 주소를 push하여 저장한다. (해당 행동까지 caller의 영역이다.)
+![](33f900f62d.png)
+스택에서 esp 값에 0x8048455 값이 push 된 것을 알 수 있는데, 이 주소를 조회하면 test() 함수를 호출한 다음 코드의 주소인 것을 알 수 있다.
 ## callee 함수 프롤로그
 ![](e11519024b.png)
-<empty-block/>
+함수가 호출되면, 현재 ebp 값은 caller의 ebp 값으로, sfp에 저장하기 위해 push ebp, push시에 esp 값이 callee의 ebp 위치이기 때문에 mov ebp, esp로 ebp에 callee ebp를
 <empty-block/>
 ## callee 함수 에필로그
 # x64(System V) 
