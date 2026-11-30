@@ -42,7 +42,7 @@ int main() {
 이후, 선언한 지역변수 및 인자를 저장하기 위해 버퍼 크기 0x10, 인자 합 크기 0x10을 합쳐 `sub esp, 0x20`으로 공간을 생성한다.
 ![in gdb](5fe1349e37.png)
 ![](17993fa868.png)
-push한 인수들을 ebp를 기준으로 계산하여 레지스터에 담은 후, 해당 값들을 sub ebp로 계산하여 생성한 공간에 저장한다. (ebp+8부터 시작하는 이유는 ebp 밑에 sfp, return이 있기에 8바이트를 더해야 ‘A’ 위치)
+push한 인수들을 ebp를 기준으로 계산하여 레지스터에 담은 후, 해당 값들을 \[ebp-X\]로 계산하여 생성한 공간에 저장한다. (ebp+8부터 시작하는 이유는 ebp 밑에 sfp, return이 있기에 8바이트를 더해야 ‘A’ 위치)
 ![](44adcc8cfb.png)
 ebp-0x18 = 0xffffd608 주소부터 끝 바이트가 41(A), 42(B), 43(C), 44(D)으로 잘 담긴 것을 볼 수 있다.
 이 값들을 callee에서 사용한다.
@@ -78,7 +78,7 @@ x64도 마찬가지로 return address를 push한 것을 알 수 있다.
 위 조건을 만족하지 않는 경우(printf()와 같은 함수를 호출하거나, 사용하는 바이트의 크기가 129바이트 이상이거나, 16바이트 정렬을 할 경우) x86과 같이 sub rsp를 이용해 변수 공간을 만든다.
 ## callee 함수 에필로그
 x64는 레지스터에 인자를 저장해 별도 정리는 필요없지만, 7개 이상시 넘는 인자 크기만큼 add하여 정리한다.
-이번 코드에서는 sub rbp 계산을 하지 않고 rsp가 rbp 역할을 했기에 `mov rsp rbp`명령없이 `pop rbp`로 caller rbp를 가져오고 남은 return address로 돌아간다.
+이번 코드에서는 sub rsp 계산을 하지 않고 rsp가 rbp 역할을 했기에 `mov rsp rbp`명령없이 `pop rbp`로 caller rbp를 가져오고 남은 return address로 돌아간다.
 x64도 마찬가지로 기본적으로 leave, ret을 사용한다.
 # x86(cdecl) vs x64(System V) 차이
 <table header-row="true" header-column="true">
@@ -103,3 +103,5 @@ x64도 마찬가지로 기본적으로 leave, ret을 사용한다.
 <td>있음</td>
 </tr>
 </table>
+# Frame Pointer, Redzone
+<empty-block/>
