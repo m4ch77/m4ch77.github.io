@@ -60,7 +60,10 @@ rdi, rsi, rdx, rcx, r8, r9 순서로 7개까지 레지스터에 저장하며, 8�
 x64도 마찬가지로 return address를 push한 것을 알 수 있다.
 ## callee 함수 프롤로그
 ![](97eb4bba35.png)
-해당 코드도 push rbp, mov rbp rsp,
+해당 코드도 `push rbp`, `mov rbp rsp`,로 caller의 rbp를 저장하고, callee의 rbp를 저장한다.
+하지만 이 함수는 sub를 통해 변수 공간을 생성하지 않는다. 왜 그럴까?
+레드존이라는 기능 때문이다. System V AMD64 ABI에서는 128바이트 이하 leaf 함수(아무것도 홀출)
+<empty-block/>
 <empty-block/>
 <empty-block/>
 ## callee 함수 에필로그
