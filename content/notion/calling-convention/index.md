@@ -25,8 +25,8 @@ int main() {
 # x86(cdecl)
 ## caller 호출 세팅
 32bit 에서는 함수의 인자를 스택에 저장하여 함수를 호출한다.
+![](80d0304b3d.png)
 오른쪽→왼쪽 인자 순서로 push하여 esp가 첫 번째 인자를 가리키도록 한다.
-<empty-block/>
 ## call func
 ## callee 함수 프롤로그
 ## callee 함수 에필로그
