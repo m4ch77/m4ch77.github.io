@@ -427,6 +427,64 @@
     var reframe = rafLoop(placeFrame);
     document.addEventListener("scroll", reframe, true);
     window.addEventListener("resize", reframe, { passive: true });
+
+    /* ── 스크롤 뒤 포인터 밑 다시 보기 ───────────────────
+       마우스를 가만히 둔 채 페이지만 움직이면 pointerover 가 오지 않습니다.
+       브라우저가 한참 뒤에야 hover 를 고쳐 주기 때문에, 스크롤 정렬이
+       끝나 링크가 포인터 밑에 와도 한동안 반응이 없었습니다(푸터 링크).
+
+       스크롤이 멈추면 포인터 좌표에 있는 요소를 직접 찾아 커서 상태를
+       맞추고, 그 링크에 .is-hover 를 붙입니다. CSS 는 :hover 와
+       .is-hover 를 같이 봅니다. */
+    var hovered = null;
+    function setHovered(n) {
+      if (hovered === n) return;
+      if (hovered) hovered.classList.remove("is-hover");
+      hovered = n;
+      if (n) n.classList.add("is-hover");
+    }
+
+    function syncAtPointer() {
+      if (!on) return;
+      var node = document.elementFromPoint(target.x, target.y);
+      var hot = node && node.closest ? node.closest(HOT) : null;
+      setHovered(hot && hot.closest(".footer-links a") ? hot : null);
+
+      el.classList.toggle("is-hot", !!hot);
+      el.classList.toggle("is-text", !!(node && node.closest && node.closest(TEXT)));
+
+      var box = node && node.closest ? node.closest(BOX) : null;
+      if (box) {
+        if (box !== boxed) { boxed = box; el.classList.add("is-framed"); }
+        placeFrame();
+      } else if (boxed) {
+        clearFrame();
+      }
+
+      if (label) {
+        var named = node && node.closest ? node.closest("[data-cursor-label]") : null;
+        var txt = named ? (named.getAttribute("data-cursor-label") || "") : "";
+        label.textContent = txt;
+        label.classList.toggle("is-on", !!txt);
+      }
+    }
+
+    var scrollIdle = null;
+    window.addEventListener("scroll", function () {
+      clearTimeout(scrollIdle);
+      scrollIdle = setTimeout(syncAtPointer, 60);
+    }, { passive: true });
+    document.addEventListener("m4ch77:settled", syncAtPointer);
+    // 포인터가 실제로 움직이면 브라우저의 :hover 가 맞으므로 표시를 거둡니다.
+    window.addEventListener("pointermove", function () { setHovered(null); }, { passive: true });
+
+    /* ── 기본 커서 감추기 ───────────────────────────────
+       만든 커서와 운영체제 커서가 겹쳐 보여서 기본 커서를 숨깁니다.
+       이 모듈이 실제로 돌 때(포인터가 정밀하고 모션을 줄이지 않은 경우)만
+       .has-cursor 를 붙이므로, JS 가 없거나 터치 기기면 기본 커서가 그대로
+       남습니다. 커서가 창 밖으로 나갔다 들어올 때는 첫 pointermove 에서
+       다시 나타납니다. */
+    root.classList.add("has-cursor");
   })();
 
   /* ══ 05 헤더 · 서피스 · 진행 · 점 내비 ═════════════════ */
@@ -1161,7 +1219,7 @@
 
     /* 한 섹션은 한 화면이라(design.md 1절), 기본 목록은 최근 몇 건만
        보여줍니다. 지난 기록은 잔디에서 그날을 눌러 봅니다. */
-    var RECENT = 6;
+    var RECENT = 5;
     // 목록은 빌드가 최신순으로 써 둡니다. 앞의 몇 건만 남깁니다.
     // (JS 가 없으면 전부 보입니다. 그쪽이 안 보이는 것보다 낫습니다)
     items.forEach(function (li, i) { li.hidden = i >= RECENT; });
@@ -1955,14 +2013,13 @@
       "여기 없는 명령어가 하나 더 있습니다. 힌트는 닉네임.":
         "There is one more command not listed here. The hint is the nickname.",
       " — 개인 허브": " — personal hub",
-      "만드는 걸 좋아합니다. 고려대학교에 재학 중입니다.":
-        "I like making things. Studying at Korea University.",
+      "고려대학교에 재학 중입니다.": "Studying at Korea University.",
       " 로 갈 곳을, ": " lists where to go, ",
       " 로 이 페이지의 구성을 볼 수 있습니다.": " shows how this page is built.",
       " — 반갑습니다.": " — good to see you.",
       "고려대학교": "Korea University",
       "  2025.03 ~ 재학 중": "  Mar 2025 – present",
-      "세명컴퓨터고등학교 스마트보안솔루션과": "Semyung Computer High School · Smart Security Solutions",
+      "세명컴퓨터고등학교": "Semyung Computer High School",
       "  2021.03 ~ 2024.02 졸업": "  Mar 2021 – Feb 2024, graduated",
       "아직 없습니다.": "nothing yet.",
       " 으로 이동합니다.": " to move.",
@@ -1991,8 +2048,7 @@
       "여기서는 나갈 수 없습니다. 대신 ": "You cannot leave from here. Try ",
       " 를 해보세요.": " instead.",
       " 를 입력하면 목록을 볼 수 있습니다.": " lists everything.",
-      "만드는 걸 좋아하는 사람. 고려대학교 재학 중.":
-        "Someone who likes making things. Studying at Korea University.",
+      "고려대학교 재학 중.": "Studying at Korea University.",
       " 로 시작하세요.": " to start.",
       "소리보다 빠르게. 화면을 보세요.": "Faster than sound. Watch the screen.",
       " 로도 됩니다.)": " works too.)",
@@ -2116,7 +2172,7 @@
         return print([
           [["m4ch77", "hl"], [" — 개인 허브", "mut"]],
           "",
-          "만드는 걸 좋아합니다. 고려대학교에 재학 중입니다.",
+          "고려대학교에 재학 중입니다.",
           "",
           [["ls", "key"], [" 로 갈 곳을, ", ""], ["sections", "key"], [" 로 이 페이지의 구성을 볼 수 있습니다.", ""]],
         ]);
@@ -2130,7 +2186,7 @@
     define("edu", { desc: "학력", run: function () {
       return print([
         [["고려대학교", "hl"], ["  2025.03 ~ 재학 중", "mut"]],
-        [["세명컴퓨터고등학교 스마트보안솔루션과", "hl"], ["  2021.03 ~ 2024.02 졸업", "mut"]],
+        [["세명컴퓨터고등학교", "hl"], ["  2021.03 ~ 2024.02 졸업", "mut"]],
       ]);
     } });
 
@@ -2481,7 +2537,7 @@
       return print([
         [["m4ch77", "hl"], [" // personal hub", "mut"]],
         [["────────────────────────────", "mut"]],
-        [["만드는 걸 좋아하는 사람. 고려대학교 재학 중.", ""]],
+        [["고려대학교 재학 중.", ""]],
         "",
         [["help", "key"], [" · ", "mut"], ["ls", "key"], [" · ", "mut"], ["sections", "key"], [" 로 시작하세요.", "mut"]],
       ], { stagger: withStagger !== false });
@@ -2554,12 +2610,12 @@
         else {
           stopAnim();
           quietUntil = now() + 180;
+          // 다 붙은 순간 포인터 밑에 무엇이 있는지 바로 다시 봅니다 (모듈 04).
+          document.dispatchEvent(new Event("m4ch77:settled"));
         }
       }
       rafId = requestAnimationFrame(step);
     }
-
-    var footer = $(".footer");
 
     function settle() {
       if (animating || !wide.matches) return;
@@ -2568,12 +2624,6 @@
 
       var y = window.scrollY;
       var vh = window.innerHeight;
-
-      /* 푸터가 화면에 들어와 있으면 붙이지 않습니다. 푸터에는 누를 것
-         (메일 · GitHub · LinkedIn · X)이 모여 있는데, 손을 뗀 뒤 페이지가
-         스스로 미끄러지면 링크가 포인터 밑에서 빠져나가 누르기 어렵습니다.
-         여기는 페이지 끝이라 맞춰 붙일 이유도 없습니다. */
-      if (footer && footer.getBoundingClientRect().top < vh * 0.85) return;
       var list = points();
 
       var best = -1;

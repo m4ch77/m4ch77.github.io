@@ -266,6 +266,11 @@ kbd {
    점과 링만 반전(blend)으로 그립니다. blend 는 매 프레임 배경을
    다시 합성하므로 면적이 클수록 비쌉니다. 카드에 달라붙는 큰
    테두리는 blend 없이 서피스 색을 씁니다. */
+/* 만든 커서가 돌 때만 기본 커서를 숨깁니다 (main.js 모듈 04 가 붙임).
+   입력칸 안의 글자 커서(캐럿)는 cursor 속성과 무관해서 그대로 보입니다. */
+.has-cursor,
+.has-cursor * { cursor: none !important; }
+
 .cursor {
   position: fixed;
   top: 0;
@@ -1693,14 +1698,30 @@ button.til-cell.is-sel {
   padding: 0.06rem 0.45rem;
   flex-shrink: 0;
 }
-.til-post-main { display: grid; gap: 0.15rem; flex: 1; min-width: 0; }
+/* 제목과 요약을 한 줄에 둡니다. 두 줄로 쌓으면 글 한 편이 TIL 한 줄의
+   1.5배 높이가 되어 섹션이 화면을 넘고, 넘으면 스크롤 정렬(모듈 17)이
+   이 섹션을 건너뜁니다. 요약은 남는 폭만큼만 보이고 말줄임됩니다. */
+.til-post-main {
+  display: flex;
+  align-items: baseline;
+  gap: 0.75rem;
+  flex: 1;
+  min-width: 0;
+}
 .til-post-title {
-  font-size: 0.95rem;
+  flex-shrink: 0;
+  max-width: 60%;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  font-size: 0.92rem;
   font-weight: 500;
   color: var(--fg);
   transition: color var(--t-fast);
 }
 .til-post-excerpt {
+  flex: 1;
+  min-width: 0;
   font-size: 0.82rem;
   color: var(--faint);
   overflow: hidden;
@@ -1846,7 +1867,9 @@ button.til-cell.is-sel {
   position: absolute;
   inset: -0.6rem -0.8rem;
 }
-.footer-links a:hover { border-color: var(--accent); }
+/* .is-hover 는 스크롤로 링크가 포인터 밑에 왔을 때 JS 가 붙입니다
+   (main.js 모듈 04). 브라우저의 :hover 갱신을 기다리지 않습니다. */
+.footer-links a:is(:hover, .is-hover) { border-color: var(--accent); }
 .footer-links a .fl-clip {
   display: block;
   height: 1.35em;
@@ -1857,7 +1880,7 @@ button.til-cell.is-sel {
   transition: transform var(--t);
 }
 .footer-links a .fl-in span { display: block; line-height: 1.35; }
-.footer-links a:hover .fl-in { transform: translateY(-50%); }
+.footer-links a:is(:hover, .is-hover) .fl-in { transform: translateY(-50%); }
 .footer-links a .fl-alt { color: var(--accent); }
 
 
