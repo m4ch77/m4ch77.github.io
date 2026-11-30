@@ -43,8 +43,11 @@ int main() {
 ![in gdb](5fe1349e37.png)
 ![logic](03b9d2ba0d.png)
 push한 인수들을 ebp를 기준으로 계산하여 레지스터에 담은 후, 해당 값들을 sub ebp로 계산하여 생성한 공간에 저장한다. (ebp+8부터 시작하는 이유는 ebp 밑에 sfp, return이 있기에 8바이트를 더해야 ‘A’ 위치)
-<empty-block/>
+![](44adcc8cfb.png)
+ebp-0x18 = 0xffffd608 주소부터 끝 바이트가 41(A), 42(B), 43(C), 44(D)으로 잘 담긴 것을 볼 수 있다.
+이 값들을 callee에서 사용한다.
 ## callee 함수 에필로그
+<empty-block/>
 # x64(System V)
 ## caller 호출 세팅
 <empty-block/>
