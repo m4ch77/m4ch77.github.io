@@ -25,12 +25,16 @@ int main() {
 # x86(cdecl)
 ## caller 호출 세팅
 32bit 에서는 함수의 인자를 스택에 저장하여 함수를 호출한다.
-![](80d0304b3d.png)
+![logic](80d0304b3d.png)
+![in gdb](4f431a39a6.png)
 오른쪽→왼쪽 인자 순서로 push하여 esp가 첫 번째 인자를 가리키도록 한다.
 ## call func
-![](643909a032.png)
-함수 호출시 다음 코드를 실행할 zhe의 주소를 push하여 저장한다. (해당 행동까지 caller의 영역이다.)
+![logic](643909a032.png)
+함수 호출시, 함수가 끝나고 실행할 다음 코드의 주소를 push하여 저장한다. (해당 행동까지 caller의 영역이다.)
 ## callee 함수 프롤로그
+![](e11519024b.png)
+<empty-block/>
+<empty-block/>
 ## callee 함수 에필로그
 # x64(System V) 
 ## caller 호출 세팅
