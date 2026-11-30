@@ -54,7 +54,7 @@ ebp-0x18 = 0xffffd608 주소부터 끝 바이트가 41(A), 42(B), 43(C), 44(D)�
 하지만 pop ebx를 수행하기에 leave 명령어 쓰이지 않고 수행했다.
 ## caller cleanup
 ![](c0a9478d3c.png)
-x86에서는 호출이 끝나고 쌓아놨던 인자를 caller가 정리한다.
+인자를 스택에 저장했기에
 test() 함수가 리턴되어  현재 esp가 쌓은 인자 위에 있는 상태이기에, 스택에 넣은 인자만큼 esp에 더해 스택을 깔끔하게 정리한다.
 # x64(System V)
 ## caller 호출 세팅
@@ -81,16 +81,21 @@ x64도 마찬가지로 return address를 push한 것을 알 수 있다.
 이번 코드에서는 sub rbp 계산을 하지 않고 rsp가 rbp 역할을 했기에 `mov rsp rbp`명령없이 `pop rbp`로 caller rbp를 가져오고 남은 return address로 돌아간다.
 x64도 마찬가지로 기본적으로 leave, ret을 사용한다.
 # x86(cdecl) vs x64(System V) 차이
-<table>
+<table header-row="true" header-column="true">
 <colgroup>
-<col width="237">
-<col width="237">
-<col width="237">
+<col width="140.6640625">
+<col width="231.66666666666666">
+<col width="231.66666666666666">
 </colgroup>
 <tr>
 <td></td>
-<td></td>
-<td></td>
+<td>x86(cdecl)</td>
+<td>x64(System V)</td>
+</tr>
+<tr>
+<td>인자 저장</td>
+<td>스택</td>
+<td>레지스터(7번째 이상 인자만 스택)</td>
 </tr>
 <tr>
 <td></td>
