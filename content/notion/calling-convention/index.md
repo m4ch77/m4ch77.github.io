@@ -41,8 +41,8 @@ int main() {
 `push ebx`는 callee-saved 레지스터로, callee가 맘대로 값을 바꿀 수 없는 레지스터이기에 사용하기 전에 스택에 값을 저장하는 과정이다.
 이후, 선언한 지역변수 및 인자를 저장하기 위해 버퍼 크기 0x10, 인자 합 크기 0x10을 합쳐 `sub esp, 20h`로 공간을 생성한다.
 ![in gdb](5fe1349e37.png)
-![logic](112b85de29.png)
-<empty-block/>
+![logic](03b9d2ba0d.png)
+push한 인수들을 ebp를 기준으로 계산하여 레지스터에 담은 후, 해당 값들을 sub ebp로 계산하여 생성한 공간에 저장한다. (ebp+8부터 시작하는 이유는 ebp 밑에 sfp, return이 있기에 8바이트를 더해야 ‘A’ 위치)
 <empty-block/>
 ## callee 함수 에필로그
 # x64(System V)
