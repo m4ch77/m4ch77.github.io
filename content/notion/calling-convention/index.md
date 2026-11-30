@@ -54,7 +54,7 @@ ebp-0x18 = 0xffffd608 주소부터 끝 바이트가 41(A), 42(B), 43(C), 44(D)�
 하지만 pop ebx를 수행하기에 leave 명령어 쓰이지 않고 수행했다.
 ## caller cleanup
 ![](c0a9478d3c.png)
-인자를 스택에 저장했기에
+인자를 스택에 저장했기에 함수가 종료되면 caller가 인자 크기만큼 add하여 인자를 정리한다.
 test() 함수가 리턴되어  현재 esp가 쌓은 인자 위에 있는 상태이기에, 스택에 넣은 인자만큼 esp에 더해 스택을 깔끔하게 정리한다.
 # x64(System V)
 ## caller 호출 세팅
@@ -77,7 +77,7 @@ x64도 마찬가지로 return address를 push한 것을 알 수 있다.
 - 사용하는 지역 변수의 크기가 128바이트보다 작거나 같아야 한다.
 위 조건을 만족하지 않는 경우(printf()와 같은 함수를 호출하거나, 사용하는 바이트의 크기가 129바이트 이상이거나, 16바이트 정렬을 할 경우) x86과 같이 sub rsp를 이용해 변수 공간을 만든다.
 ## callee 함수 에필로그
-<empty-block/>
+x64는 레지스터에 인자를 저장해 별도 정리는 필요없지만, 7개 이상시 넘는 인자 크기만큼 add하여 정리한다.
 이번 코드에서는 sub rbp 계산을 하지 않고 rsp가 rbp 역할을 했기에 `mov rsp rbp`명령없이 `pop rbp`로 caller rbp를 가져오고 남은 return address로 돌아간다.
 x64도 마찬가지로 기본적으로 leave, ret을 사용한다.
 # x86(cdecl) vs x64(System V) 차이
@@ -98,9 +98,9 @@ x64도 마찬가지로 기본적으로 leave, ret을 사용한다.
 <td>레지스터(7번째 이상 인자만 스택)</td>
 </tr>
 <tr>
-<td></td>
-<td></td>
-<td></td>
+<td>레드존</td>
+<td>없음</td>
+<td>있음</td>
 </tr>
 <tr>
 <td></td>
