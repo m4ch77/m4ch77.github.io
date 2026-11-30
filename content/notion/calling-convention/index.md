@@ -123,7 +123,7 @@ x64도 마찬가지로 기본적으로 leave, ret을 사용한다.
 <tr>
 <td>FP 없음</td>
 <td>sub rsp N 없음, 접근 \[rsp-X\](음수)</td>
-<td>sub rsp N 없음, 접근 \[rsp+X\](양수)</td>
+<td>sub rsp N 있음, 접근 \[rsp+X\](양수)</td>
 </tr>
 </table>
 <empty-block/>
