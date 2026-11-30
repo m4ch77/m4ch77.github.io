@@ -14,17 +14,19 @@ updated: 2026-11-30
 # include <stdio.h>
 int test(char a, char b, char c, char d) {
     char buf[16];
-    return sum;
+    return a + b + c + d;
 }
 int main() {
     test('A', 'B', 'C', 'D');
     return 0;
-}
+} 
 ```
-<empty-block/>
+위 코드를 컴파일 했을때, 각각 어떻게 작동하는지 알아보자.
 # x86(cdecl)
 ## caller 호출 세팅
-32bit 에서는 함수의 인자를 스택에 저장하여 
+32bit 에서는 함수의 인자를 스택에 저장하여 함수를 호출한다.
+오른쪽→왼쪽 인자 순서로 push하여 esp가 첫 번째 인자를 가리키도록 한다.
+<empty-block/>
 ## call func
 ## callee 함수 프롤로그
 ## callee 함수 에필로그
