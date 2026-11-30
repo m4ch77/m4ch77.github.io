@@ -1896,6 +1896,13 @@ button.til-cell.is-sel {
   user-select: none;
   white-space: nowrap;
   text-align: center;
+  /* 장식입니다. 마우스를 받지 않습니다.
+     줄 높이(0.78)가 글자 높이보다 작아서 글자가 상자 위로 80px 가량
+     튀어나오는데, 브라우저는 그 튀어나온 글자도 이 요소로 칩니다.
+     게다가 will-change 로 따로 그려지는 층이라 위 링크들(GitHub ·
+     LinkedIn · X)의 아래쪽 절반을 덮어서, 링크 위쪽 끝에 올려야만
+     눌렸습니다. */
+  pointer-events: none;
 }
 .footer-wordmark span {
   display: block;
