@@ -35,11 +35,13 @@ int main() {
 ![](33f900f62d.png)
 스택에서 esp 값에 0x8048455 값이 push 된 것을 알 수 있는데, 이 주소를 조회하면 test() 함수를 호출한 다음 코드의 주소인 것을 알 수 있다.
 ## callee 함수 프롤로그
-![](e11519024b.png)
-함수가 호출되면, 현재 ebp 값은 caller의 ebp 값으로, sfp에 저장하기 위해 push ebp, push시에 esp 값이 callee의 ebp 위치이기 때문에 mov ebp, esp로 ebp에 callee ebp를
+![logic](dde844dba1.png)
+![in gdb](e11519024b.png)
+함수가 호출되면, 현재 ebp 값은 caller의 ebp 값으로, sfp에 저장하기 위해 push ebp, push시에 esp 값이 callee의 ebp 위치이기 때문에 mov ebp, esp로 ebp에 callee ebp를 저장한다.
+<empty-block/>
 <empty-block/>
 ## callee 함수 에필로그
-# x64(System V) 
+# x64(System V)
 ## caller 호출 세팅
 <empty-block/>
 ## call func
