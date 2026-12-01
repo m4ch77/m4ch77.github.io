@@ -9,9 +9,9 @@ updated: 2026-12-01
 ---
 # Structure
 ![main()](929303dbb3.png)
-main() 함수는 read, write, ex
+main() 함수는 mmap() 함수로 읽기, 쓰기, 실행이 가능한 메모리 공간을 만들어 매핑하고 banned_execve() 함수를 실행시킨다. 후에 입력받은 shellcode를 생성한 메모리 공간에 실행한다.
 ![banned_execve()](1f9d5b46c5.png)
-<empty-block/>
+banned_execve() 함수는 seccomp로 execve, execveat 시스템 콜을 금지하여 기본적인 쉘코드(execve(”/bin/sh”), execve()를 호출하는 syste
 ![checksec](5e38e4ba84.png)
 # Vuln
 <empty-block/>
