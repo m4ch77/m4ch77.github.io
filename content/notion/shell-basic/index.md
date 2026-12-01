@@ -60,7 +60,11 @@ p.interactive()
 ```
 orw 쉘 코드를 대표적으로 3가지 방법으로 만들 수 있다.
 ## shellcraft.cat(’path’)
-pwntools의 기본 함수로, 
+pwntools의 함수로 인자로 넣은 경로의 파일을 orw 기능을 통해 데이터를 읽어오는 함수이다.<br>이 방법이 가장 간편하고 쉬운 방법이다.
+## shellcraft - open(), write(), write()
+pwntools에 open(), write(), write() 함수들도 등록되어 있어 일반 syscall 처럼 인자 값을 넣으면 실행된다.
+## write assembly
+직접 어셈블리로 코딩하는 방식으로, x64 syscall은 rax에 호출할 함수의 syscall nr(number), rdi, rsi
 <empty-block/>
 <empty-block/>
 <empty-block/>
