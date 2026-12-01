@@ -11,10 +11,11 @@ updated: 2026-12-01
 ![main()](929303dbb3.png)
 main() 함수는 mmap() 함수로 읽기, 쓰기, 실행이 가능한 메모리 공간을 만들어 매핑하고 banned_execve() 함수를 실행시킨다. 후에 입력받은 shellcode를 생성한 메모리 공간에 실행한다.
 ![banned_execve()](1f9d5b46c5.png)
-banned_execve() 함수는 seccomp로 execve, execveat 시스템 콜을 금지하여 기본적인 쉘코드(execve(”/bin/sh”), execve()를 호출하는 syste
+banned_execve() 함수는 seccomp로 execve, execveat 시스템 콜을 금지하여 기본적인 쉘코드(execve(”/bin/sh”), execve()를 호출하는 system(”/bin/sh”) 쉘코드 등등 ,,,)을 실행할 수 없게 한다.
 ![checksec](5e38e4ba84.png)
+카나리를 제외한 보호 기법들이 적용되어 있다.
 # Vuln
-<empty-block/>
+기본적인 쉘코드는 실행이 안 되지만, 해당 함수를 우회하는 orw(open, read, write) 쉘코드를 통해 우회가 가능하다. <br>open(), read(), write() 시스템 콜은 seccomp로 제한하지 않았고, NX가 켜져 있음에도 mmap으로 rwx가 가능한 메모리 공간에서 실행해 orw 쉘코드로 실행이 가능하다.
 # Exploit
 ```python
 from pwn import *
@@ -58,7 +59,11 @@ p.sendline(shellcode)
 p.interactive()
 ```
 orw 쉘 코드를 대표적으로 3가지 방법으로 만들 수 있다.
-###
+## shellcraft.cat(’path’)
+pwntools의 기본 함수로, 
+<empty-block/>
+<empty-block/>
+<empty-block/>
 ![](868ce4eb7c.png)
 플래그를 얻을 수 있다.
 ### Notes
