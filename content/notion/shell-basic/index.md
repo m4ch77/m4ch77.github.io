@@ -8,6 +8,9 @@ updated: 2026-12-01
 # 원본: https://app.notion.com/p/shell_basic-429830f66e3d80a68fa7d5f03ae15a3d
 ---
 # Structure
+![main()](929303dbb3.png)
+main() 함수는 read, write, ex
+![banned_execve()](1f9d5b46c5.png)
 <empty-block/>
 ![checksec](5e38e4ba84.png)
 # Vuln
@@ -54,6 +57,9 @@ shellcode = asm(sc)
 p.sendline(shellcode)
 p.interactive()
 ```
-<empty-block/>
+orw 쉘 코드를 대표적으로 3가지 방법으로 만들 수 있다.
+###
+![](868ce4eb7c.png)
+플래그를 얻을 수 있다.
 ### Notes
 <empty-block/>
