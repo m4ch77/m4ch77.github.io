@@ -2,7 +2,7 @@
 title: "sane-env"
 date: 2026-11-19
 tags: ["Wargame"]
-updated: 2026-11-29
+updated: 2026-12-01
 # 이 파일은 Notion 에서 만들어졌습니다. 직접 고치면 다음 동기화에 덮입니다.
 # 원본: https://app.notion.com/p/sane-env-41d830f66e3d80e9b6bcc737bca7677a
 ---
@@ -35,6 +35,6 @@ p.interactive()
 하지만 HOME으로 /flag 위치에 있는 파일을 읽기 위해 HOME = / 로 수정한다면, cat //flag로 연속된 슬래시는 하나로 취급되기에 cat /flag로 되어 플래그를 읽을 수 있도록 코드를 작성해 익스플로잇을 하면
 ![](0d15993ea8.png)
 플래그를 얻을 수 있다.
-### Notes
+# Notes
 setenv() 함수는 기존에 존재하는 환경 변수도 덮어쓸 수 있고, PATH를 초기화 하지 않으면 원하는 파일 경로로 설정하여 기존 명령어로 원하는 동작을 일으킬 수 있다.
 유닉스 파일 시스템에서는 연속된 슬래시는 하나로 취급된다.

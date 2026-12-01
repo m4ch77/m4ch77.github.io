@@ -2,7 +2,7 @@
 title: "out_of_bound"
 date: 2026-11-17
 tags: ["Wargame"]
-updated: 2026-11-27
+updated: 2026-12-01
 # 이 파일은 Notion 에서 만들어졌습니다. 직접 고치면 다음 동기화에 덮입니다.
 # 원본: https://app.notion.com/p/out_of_bound-410830f66e3d80c390f4f5d702391a37
 ---
@@ -34,6 +34,6 @@ p.interactive()
 ![](7b359f2ad6.png)
 플래그를 얻을 수 있다.
 <empty-block/>
-### Notes
+# Notes
 read()는 개행이 종료 기준이 아니기에, sendline으로 보내면 개행까지 저장됨, 최대한 null을 문자열에 포함헤서 send로 보내기
 포인터 배열 개념

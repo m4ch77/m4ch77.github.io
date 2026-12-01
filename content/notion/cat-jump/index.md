@@ -2,7 +2,7 @@
 title: "cat_jump"
 date: 2026-11-27
 tags: ["Wargame"]
-updated: 2026-11-29
+updated: 2026-12-01
 # 이 파일은 Notion 에서 만들어졌습니다. 직접 고치면 다음 동기화에 덮입니다.
 # 원본: https://app.notion.com/p/cat_jump-425830f66e3d8082a39fd996e57c4148
 ---
@@ -52,7 +52,7 @@ p.interactive()
 `echo "`입력값`" > /tmp/cat_db` 명령어에서 echo는 파일의 값을 읽을 수 없기에, echo 명령어를 `“;` 로 끝내고 cat flag에서 띄어쓰기를 우회하기 위해 `cat<flag;`명령어를 실행 후 뒤의 `“` 로 `“”`를 완성시켜준 뒤 코드를 실행해보면
 ![](3304577ddf.png)
 플래그를 얻을 수 있다.
-### Notes
+# Notes
 rand() 함수의 seed 값을 time() 함수로 두는 것은 위험하다.
 snprintf(저장할 버퍼, 문자열 길이, 저장할 문자열, 문자열 포맷, 대응할 입력 값)으로 되어있다.
 cat flag시에 띄어쓰기를 \<로 우회할 수 있다.

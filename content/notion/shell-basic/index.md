@@ -68,6 +68,6 @@ pwntools에 open(), write(), write() 함수들도 등록되어 있어 일반 sys
 따라서 위 코드들을 실행시키면
 ![](868ce4eb7c.png)
 플래그를 얻을 수 있다.
-### Notes
+# Notes
 x64 함수 호출 규약과 인자 순서가 비슷하지만, 4번째 인자 값은 rcx(함수 호출)↔r10(syscall) 차이가 있으며, syscall시에 rcx에 rip 값이 들어가기에 레지스터가 다르다.
 x86 syscall 인자 순서는 b,c,d로 시작하게 외우면 편하다.
