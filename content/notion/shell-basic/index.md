@@ -64,9 +64,10 @@ pwntools의 함수로 인자로 넣은 경로의 파일을 orw 기능을 통해 
 ## shellcraft - open(), write(), write()
 pwntools에 open(), write(), write() 함수들도 등록되어 있어 일반 syscall 처럼 인자 값을 넣으면 실행된다.
 ## write assembly
-직접 어셈블리로 코딩하는 방식으로, x64 syscall은 rax에 호출할 함수의 syscall nr(number), 인자는 rdi, rsi. rdx, r10, r9, r8 순서로 저장하여 syscall opcode를 실행해준다.<br>x86은 syscall number는 eax에, 인자는 ebx, ecx, edx, esi, edi, ebp 순서로 저장하여 int 0x80 인터럽트를 일으켜 호출한다 
-pushstr() 함수를 쓰지 않
+직접 어셈블리로 코딩하는 방식으로, x64 syscall은 rax에 호출할 함수의 syscall nr(number), 인자는 rdi, rsi. rdx, r10, r9, r8 순서로 저장하여 syscall opcode를 실행해준다.<br>x86은 syscall number는 eax에, 인자는 ebx, ecx, edx, esi, edi, ebp 순서로 저장하여 int 0x80 인터럽트를 일으켜 호출한다.<br>pushstr() 함수를 쓰지 않을 경우에는 직접 바이트를 리틀 엔디안으로 계산하여 push 해준다.
+따라서 위 코드들을 실행시키면
 ![](868ce4eb7c.png)
 플래그를 얻을 수 있다.
 ### Notes
-<empty-block/>
+x64 함수 호출 규약과 인자 순서가 비슷하지만, 4번째 인자 값은 rcx(함수 호출)↔r10(syscall) 차이가 있으며, syscall시에 rcx에 rip 값이 들어가기에 레지스터가 다르다.
+x86 syscall 인자 순서는 b,c,d로 시작하게 외우면 편하다.
