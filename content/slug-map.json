@@ -1,7 +1,8 @@
 {
-  "next": 3,
+  "next": 4,
   "byId": {
     "410830f6-6e3d-80c3-90f4-f5d702391a37": "page1",
-    "428830f6-6e3d-8026-b4b1-daeaf88b770f": "page2"
+    "428830f6-6e3d-8026-b4b1-daeaf88b770f": "page2",
+    "429830f6-6e3d-80a6-8fa7-d5f03ae15a3d": "page3"
   }
 }
