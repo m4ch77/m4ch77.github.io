@@ -12,7 +12,7 @@ updated: 2026-12-02
 ![print_box()](79490dbfa4.png)
 ![menu()](8106a52bfe.png)
 ![main()](dcb9b0422a.png)
-프로그램을 실행하면 menu() 함수를 출력하고, F를 입력하면 box 변수에
+프로그램을 실행하면 menu() 함수를 출력하고, F를 입력하면 box 변수에 문자열을 입력받는다.<br>P를 입력하면 정수를 입력받고 print_box() 함수를 출력하는데, 해당 함수는 box 변수에서 인덱스 접근으로 해당하는 바이트를 16진수로 출력한다.<br>
 <empty-block/>
 <empty-block/>
 <empty-block/>
