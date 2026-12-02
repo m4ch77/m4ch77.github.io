@@ -3,7 +3,7 @@ title: "x86/x64 함수 호출 규약 (System V ABI)"
 date: 2026-11-30
 summary: "함수 호출 규약 정리"
 tags: ["Knowledge"]
-updated: 2026-11-30
+updated: 2026-12-02
 # 이 파일은 Notion 에서 만들어졌습니다. 직접 고치면 다음 동기화에 덮입니다.
 # 원본: https://app.notion.com/p/x86-x64-System-V-ABI-428830f66e3d80ea9730f238b3c1fa63
 ---
@@ -126,4 +126,4 @@ x64도 마찬가지로 기본적으로 leave, ret을 사용한다.
 <td>sub rsp N 있음, 접근 \[rsp+X\](양수)</td>
 </tr>
 </table>
-<empty-block/>
+#
