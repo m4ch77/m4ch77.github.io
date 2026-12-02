@@ -9,14 +9,20 @@ updated: 2026-12-02
 ---
 # Structure
 ![get_shell()](4299a43209.png)
+쉘을 실행하는 함수가 있다.
 ![print_box()](79490dbfa4.png)
+인덱스에 해당하는 바이트를 출력한다.
 ![menu()](8106a52bfe.png)
+메뉴 목록을 출력한다.
 ![main()](dcb9b0422a.png)
 프로그램을 실행하면 menu() 함수를 출력하고, F를 입력하면 box 변수에 문자열을 입력받는다.<br>P를 입력하면 정수를 입력받고 print_box() 함수를 출력하는데, 해당 함수는 box 변수에서 인덱스 접근으로 해당하는 바이트를 16진수로 출력한다.<br>E를 입력하면 작성할 name 길이를 입력받고, 해당 길이만큼 read로 문자열을 읽어 name 변수에 저장한다.
 ![checksec](967f20b4df.png)
 PIE를 제외한 보호 기법들이 걸려있다.
 # Vuln
-위 프로그램은 
+위 프로그램은 인덱스에 해당하는 바이트를 입력 받을때, 인덱스를 검사하지 않아 oob가 발생한다.
+get_shell() 함수로 리턴 값을 조작하면 쉘을 얻을 수 있고, oob를 통해 카나리를 릭하여 우회할 수 있다.
 # Exploit
-![](42b4b869e1.png)
+<empty-block/>
+<empty-block/>
+<empty-block/>
 # Notes
