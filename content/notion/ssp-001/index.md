@@ -63,10 +63,8 @@ p.sendlineafter(b'Name : ', payload)
 p.interactive()
 ```
 따라서 카나리 위치는 ebp 오프셋(0x88)에 -4가 아닌 -8로 계산하여 인덱스로 카나리를 릭하고, 앞 버퍼와 edi 값에도 패딩 후 릭한 카나리와 get_shell 주소를 return 위치에 넣어서 코드를 실행하면
-<empty-block/>
-<empty-block/>
-<empty-block/>
-<empty-block/>
+![](2fc213fe21.png)
+플래그를 얻을 수 있다.
 # Notes
 카나리 관련 익스 시에 함수 프롤로그에 더 추가되는 스택이 있는지 확인한다.
 C언어에 선언되는 변수 순으로 스택에 쌓이지 않기 때문에 해당 변수를 사용하는 코드에 디스어셈블로 확인을 해보자.
