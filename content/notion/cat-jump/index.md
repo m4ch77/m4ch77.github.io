@@ -1,8 +1,9 @@
 ---
 title: "cat_jump"
 date: 2026-11-27
+summary: "cat_jump 문제 풀이"
 tags: ["Wargame"]
-updated: 2026-12-01
+updated: 2026-12-02
 # 이 파일은 Notion 에서 만들어졌습니다. 직접 고치면 다음 동기화에 덮입니다.
 # 원본: https://app.notion.com/p/cat_jump-425830f66e3d8082a39fd996e57c4148
 ---
