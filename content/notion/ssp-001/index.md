@@ -22,12 +22,12 @@ PIE를 제외한 보호 기법들이 걸려있다.
 위 프로그램은 인덱스에 해당하는 바이트를 입력 받을때, 인덱스를 검사하지 않아 oob가 발생한다.
 get_shell() 함수로 리턴 값을 조작하면 쉘을 얻을 수 있고, oob를 통해 카나리를 릭하여 우회할 수 있다.
 # Exploit
-![](50400f63f1.png)
-![disas case ‘P’](3798f1ac90.png)
-P를 입력했을 때 작동하는 어셈블리로, 
-![disas case ‘E’](9af730b82b.png)
-<empty-block/>
-<empty-block/>
+![case ‘P’ in c](ab80ced87d.png)
+![disas case ‘P’](c5820763ed.png)
+P를 입력했을 때 작동하는 어셈블리로, 위 코드와 비교해보면 box의 위치를 알 수 있는데, print_box의 첫 번째 인자, `<+232>` 라인을 보면 box 변수는 \[ebp-0x88\]에 위치한 것을 알 수 있다.
+![case ‘E’ in c](dea3789915.png)
+![disas case ‘E’](0b8c0352f3.png)
+E를 입력헀을 때 작동하며
 <empty-block/>
 <empty-block/>
 # Notes
