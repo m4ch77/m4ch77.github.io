@@ -8,6 +8,10 @@ updated: 2026-12-02
 # 원본: https://app.notion.com/p/ssp_001-429830f66e3d801cad58fbf42fcfdf50
 ---
 # Structure
+<empty-block/>
+<empty-block/>
+<empty-block/>
+<empty-block/>
 ![](42b4b869e1.png)
 # Vuln
 # Exploit
