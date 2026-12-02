@@ -8,12 +8,15 @@ updated: 2026-12-02
 # 원본: https://app.notion.com/p/ssp_000-42a830f66e3d8017884ef882e1d10a7c
 ---
 # Structure
-![get_shell()](69178d8802.png)
+![get_shell()](d542fe6980.png)
 쉘을 실행하는 함수이다.
-![](1223e3fc8f.png)
-<empty-block/>
-<empty-block/>
+![main()](9e9917c3c4.png)
+프로그램이 실행되면 0x40 크기의 버퍼를 선언하고, 해당 버퍼에 0x80 크기의 입력 값을 read() 함수로 받는다.
+![checksec](e451afd094.png)
+PIE를 제외한 보호 기법들이 걸려있다.
 # Vuln
+<empty-block/>
+<empty-block/>
 # Exploit
 <empty-block/>
 <empty-block/>
