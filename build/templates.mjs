@@ -480,7 +480,23 @@ function tilText(segments) {
     .join("");
 }
 
-export function tilItems(tils, posts) {
+/* 글 본문을 검색용 맨 글자로. /til 검색이 글 본문까지 찾을 수 있게
+   data-search 에 넣습니다. 밑줄(_)은 지우지 않습니다. out_of_bound 같은
+   이름을 그대로 찾을 수 있어야 해서요. */
+function plainText(src) {
+  return String(src || "")
+    .replace(/!\[[^\]]*\]\([^)]*\)/g, " ")
+    .replace(/\[([^\]]*)\]\([^)]*\)/g, "$1")
+    .replace(/<[^>\n]+>/g, " ")
+    .replace(/^[ \t]*(`{3,}|~{3,}).*$/gm, " ")
+    .replace(/^#{1,6}\s+/gm, "")
+    .replace(/^>\s?/gm, "")
+    .replace(/[*`|]/g, " ")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
+export function tilItems(tils, posts, { search = false } = {}) {
   const rows = [
     ...tils.map((t) => ({ kind: "til", date: t.date, t })),
     ...posts.map((p) => ({ kind: "post", date: p.date, p })),
@@ -498,8 +514,10 @@ export function tilItems(tils, posts) {
       const d = esc(r.date);
       if (r.kind === "post") {
         const p = r.p;
+        // 본문 글자는 /til 페이지(검색이 있는 곳)에만 넣습니다. 허브는 가볍게.
+        const searchAttr = search ? ` data-search="${esc(plainText(p.source))}"` : "";
         return `
-        <li class="til-item is-post" data-til="${d}" data-til-weight="${TIL_POST_WEIGHT}" data-reveal>
+        <li class="til-item is-post" data-til="${d}" data-til-weight="${TIL_POST_WEIGHT}"${searchAttr} data-reveal>
           <time class="til-date" datetime="${d}"></time>
           <a class="til-post" href="/writing/${esc(p.slug)}" data-cursor-label="읽기" data-cursor-label-en="Read">
             <span class="til-kind" data-en="Post">글</span>
@@ -554,8 +572,21 @@ export function tilPage(tils, posts) {
         <p class="section-kicker"><span class="num">·</span> TIL</p>
         <h1 class="section-title">Today I <span class="thin">Learned</span></h1>
       </header>
+
+      <!-- 검색 — main.js 11d. 제목 · 본문 · 태그, 글은 본문까지 봅니다. -->
+      <div class="til-search" role="search">
+        <svg class="til-search-icon" viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.5"/><path d="M10.5 10.5 14 14"/></svg>
+        <input id="til-search" class="til-search-input" type="search"
+               placeholder="명령어 · 키워드로 찾기" data-en-ph="Find a command or keyword"
+               aria-label="TIL 검색" data-en-label="Search TIL"
+               autocomplete="off" spellcheck="false">
+        <span class="til-search-count" id="til-search-count" aria-live="polite"></span>
+        <kbd class="til-search-key" aria-hidden="true">/</kbd>
+      </div>
+      <p class="til-search-empty" id="til-search-empty" hidden data-en="No matching notes.">맞는 기록이 없습니다.</p>
+
       <ol class="til-list" id="til-list">
-        ${tilItems(tils, posts)}
+        ${tilItems(tils, posts, { search: true })}
       </ol>
     </div>
   </article>`;

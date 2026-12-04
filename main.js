@@ -1511,6 +1511,196 @@
     });
   })();
 
+  /* ══ 11d TIL 검색 (/til) ═══════════════════════════════
+     입력한 단어가 제목 · 본문 · 태그에 모두 들어 있는 항목만 남깁니다.
+     띄어 쓴 여러 단어는 "모두 포함"으로 봅니다 (ROPgadget ret).
+
+       · 맞은 TIL 은 자동으로 펼쳐서, 어디가 맞았는지 바로 보이게 합니다.
+         검색을 지우면 검색 전에 펼쳐 두었던 상태로 되돌립니다.
+       · 맞은 단어에 형광펜(<mark class="til-hl">)을 칠합니다.
+       · 글은 화면에 제목과 요약만 있고 본문은 data-search 에 있습니다.
+         본문에서만 맞았으면 요약 자리에 맞은 부분 앞뒤를 보여줍니다.
+
+     형광펜은 innerHTML 을 통째로 되돌리지 않고 <mark> 만 벗겨 냅니다.
+     통째로 되돌리면 코드 복사 버튼(모듈 22)과 그 이벤트가 사라집니다. */
+  (function tilSearch() {
+    var input = $("#til-search");
+    var list = $("#til-list");
+    if (!input || !list) return;
+
+    var countEl = $("#til-search-count");
+    var emptyEl = $("#til-search-empty");
+    var HL = ".til-text, .til-tag, .til-panel, .til-post-title, .til-post-excerpt";
+
+    var data = $$(".til-item", list).map(function (li) {
+      var excerpt = $(".til-post-excerpt", li);
+      var title = $(".til-post-title", li);
+      var body = li.getAttribute("data-search") || "";
+      var shown = $$(HL, li).map(function (el) { return el.textContent; }).join(" ");
+      return {
+        li: li,
+        text: (shown + " " + body).toLowerCase(),
+        body: body,
+        visible: ((title ? title.textContent : "") + " " + (excerpt ? excerpt.textContent : "")).toLowerCase(),
+        excerpt: excerpt,
+        excerptOrig: excerpt ? excerpt.textContent : null,
+        btn: $(".til-toggle", li),
+        wasOpen: false,
+      };
+    });
+
+    function panelOf(d) {
+      return d.btn ? document.getElementById(d.btn.getAttribute("aria-controls")) : null;
+    }
+
+    // 애니메이션 없이 바로 열고 닫습니다. 검색 중 여러 개가 한꺼번에
+    // 움직이면 어지럽습니다. 모듈 11c 는 aria-expanded 를 보고 판단하므로
+    // 그 뒤에 손으로 눌러도 그대로 이어집니다.
+    function setOpen(d, on) {
+      var panel = panelOf(d);
+      if (!panel) return;
+      panel.style.transition = "";
+      panel.style.height = "";
+      panel.hidden = !on;
+      d.btn.setAttribute("aria-expanded", on ? "true" : "false");
+      d.li.classList.toggle("is-open", on);
+    }
+
+    function unmark() {
+      $$("mark.til-hl", list).forEach(function (m) {
+        var p = m.parentNode;
+        p.replaceChild(document.createTextNode(m.textContent), m);
+        p.normalize();
+      });
+    }
+
+    function markIn(root, terms) {
+      var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
+        acceptNode: function (n) {
+          var p = n.parentNode;
+          if (!n.nodeValue.trim()) return NodeFilter.FILTER_REJECT;
+          if (p && p.closest && p.closest(".wr-copy, mark.til-hl")) return NodeFilter.FILTER_REJECT;
+          return NodeFilter.FILTER_ACCEPT;
+        },
+      });
+      var nodes = [];
+      while (walker.nextNode()) nodes.push(walker.currentNode);
+
+      nodes.forEach(function (node) {
+        var s = node.nodeValue;
+        var low = s.toLowerCase();
+        var pos = 0;
+        var frag = null;
+        for (;;) {
+          var best = -1;
+          var len = 0;
+          terms.forEach(function (t) {
+            var i = low.indexOf(t, pos);
+            if (i !== -1 && (best === -1 || i < best || (i === best && t.length > len))) {
+              best = i;
+              len = t.length;
+            }
+          });
+          if (best === -1) break;
+          if (!frag) frag = document.createDocumentFragment();
+          if (best > pos) frag.appendChild(document.createTextNode(s.slice(pos, best)));
+          var m = document.createElement("mark");
+          m.className = "til-hl";
+          m.textContent = s.substr(best, len);
+          frag.appendChild(m);
+          pos = best + len;
+        }
+        if (!frag) return;
+        if (pos < s.length) frag.appendChild(document.createTextNode(s.slice(pos)));
+        node.parentNode.replaceChild(frag, node);
+      });
+    }
+
+    var searching = false;
+
+    function run() {
+      var terms = input.value.trim().toLowerCase().split(/\s+/).filter(Boolean);
+      // 긴 단어를 먼저 칠해야 짧은 단어가 그 안을 먼저 차지하지 않습니다.
+      terms.sort(function (a, b) { return b.length - a.length; });
+
+      unmark();
+      data.forEach(function (d) {
+        if (d.excerpt) d.excerpt.textContent = d.excerptOrig;
+      });
+
+      if (!terms.length) {
+        data.forEach(function (d) {
+          d.li.hidden = false;
+          if (searching && d.btn) setOpen(d, d.wasOpen);
+        });
+        searching = false;
+        if (countEl) countEl.textContent = "";
+        if (emptyEl) emptyEl.hidden = true;
+        return;
+      }
+
+      // 검색을 시작하는 순간의 펼침 상태를 기억해 둡니다.
+      if (!searching) {
+        data.forEach(function (d) {
+          d.wasOpen = !!d.btn && d.btn.getAttribute("aria-expanded") === "true";
+        });
+        searching = true;
+      }
+
+      var n = 0;
+      data.forEach(function (d) {
+        var hit = terms.every(function (t) { return d.text.indexOf(t) !== -1; });
+        d.li.hidden = !hit;
+        if (!hit) {
+          if (d.btn) setOpen(d, false);
+          return;
+        }
+        n++;
+
+        // 글이 본문에서만 맞았으면, 요약 대신 맞은 부분 앞뒤를 보여줍니다.
+        if (d.excerpt && d.body) {
+          var miss = terms.filter(function (t) { return d.visible.indexOf(t) === -1; });
+          if (miss.length) {
+            var at = d.body.toLowerCase().indexOf(miss[0]);
+            if (at !== -1) {
+              var start = Math.max(0, at - 24);
+              d.excerpt.textContent = (start > 0 ? "…" : "") + d.body.slice(start, start + 160);
+            }
+          }
+        }
+
+        if (d.btn) setOpen(d, true);
+        $$(HL, d.li).forEach(function (el) { markIn(el, terms); });
+      });
+
+      if (countEl) countEl.textContent = t(n + "개", n + (n === 1 ? " match" : " matches"));
+      if (emptyEl) emptyEl.hidden = n > 0;
+    }
+
+    var timer = null;
+    input.addEventListener("input", function () {
+      clearTimeout(timer);
+      timer = setTimeout(run, 90);
+    });
+    input.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && input.value) {
+        e.stopPropagation();
+        input.value = "";
+        run();
+      }
+    });
+
+    // "/" 를 누르면 검색창으로 갑니다. 다른 입력칸에서 쓰는 중이면 무시합니다.
+    document.addEventListener("keydown", function (e) {
+      if (e.key !== "/" || e.metaKey || e.ctrlKey || e.altKey) return;
+      var a = document.activeElement;
+      if (a && (a.tagName === "INPUT" || a.tagName === "TEXTAREA" || a.isContentEditable)) return;
+      e.preventDefault();
+      input.focus();
+      input.select();
+    });
+  })();
+
   /* ══ 11b 푸터 워드마크 ─ 내려올수록 벌어집니다 ═════════ */
   (function footerLife() {
     var mark = $("#footer-mark");

@@ -1805,6 +1805,72 @@ button.til-cell.is-sel {
 .til-all:hover { color: var(--accent); gap: 0.8rem; }
 .til-all svg { width: 13px; height: 13px; fill: none; stroke: currentColor; stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; }
 
+/* /til 검색 */
+.til-search {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  margin-bottom: 1.4rem;
+  padding: 0.75rem 1rem;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  transition: border-color var(--t-fast);
+}
+.til-search:focus-within { border-color: var(--line2); }
+.til-search-icon {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+  fill: none;
+  stroke: var(--faint);
+  stroke-width: 1.4;
+  stroke-linecap: round;
+}
+.til-search-input {
+  flex: 1;
+  min-width: 0;
+  font: inherit;
+  font-size: 0.95rem;
+  color: var(--fg);
+  background: transparent;
+  border: 0;
+  outline: none;
+}
+.til-search-input::placeholder { color: var(--faint); }
+/* 브라우저가 그리는 지우기(×) 단추는 Esc 와 겹쳐서 감춥니다. */
+.til-search-input::-webkit-search-cancel-button { -webkit-appearance: none; }
+.til-search-count {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: var(--dim);
+  font-variant-numeric: tabular-nums;
+}
+.til-search-key {
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  color: var(--faint);
+  border: 1px solid var(--line2);
+  border-radius: var(--radius);
+  padding: 0.05rem 0.4rem;
+}
+.til-search:focus-within .til-search-key { display: none; }
+.til-search-empty {
+  padding: 1.2rem 0;
+  font-size: 0.9rem;
+  color: var(--dim);
+}
+.til-search-empty[hidden] { display: none; }
+
+/* 형광펜. 코드 안(이미 옅은 강조색 바탕)에서도 보이도록 강조색을
+   조금 더 진하게 섞고, 글자색은 주변 것을 그대로 씁니다. */
+mark.til-hl {
+  color: inherit;
+  background: color-mix(in srgb, var(--accent) 38%, transparent);
+  border-radius: 2px;
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--accent) 38%, transparent);
+}
+
 /* /til 전체 목록 페이지 */
 .til-page { padding-block: clamp(5rem, 12vh, 8rem) clamp(3rem, 8vh, 5rem); }
 .til-page-head { margin-bottom: clamp(1.6rem, 4vw, 2.6rem); }
