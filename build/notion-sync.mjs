@@ -42,6 +42,8 @@ const SOURCE = process.env.NOTION_DATA_SOURCE_ID || "";
 /* TIL 데이터베이스. 비어 있으면 TIL 은 건너뛰고 글만 받습니다. */
 const TIL_SOURCE = process.env.NOTION_TIL_DATA_SOURCE_ID || "";
 const TIL_OUT = path.join(ROOT, "content", "til.json");
+/* TIL 페이지 안에 쓴 그림이 들어갑니다. 한 줄 제목과 별개입니다. */
+const TIL_ASSETS = path.join(ROOT, "content", "til");
 const DRY = process.argv.includes("--dry-run");
 
 const API = "https://api.notion.com/v1";
@@ -400,12 +402,28 @@ async function syncTil() {
       continue;
     }
 
-    items.push({
+    /* 페이지 안에 적은 내용을 함께 받습니다. 제목 한 줄은 요약이고,
+       펼치면 이 본문이 보입니다(명령어 메모 등). 비어 있으면 한 줄짜리
+       TIL 로 남습니다. 그림은 content/til/<id> 로 받아 커밋합니다. */
+    const shortid = page.id.replace(/-/g, "").slice(0, 12);
+    const item = {
       id: page.id,
       date,
       tags: readTags(pick(props, FIELD.tags)),
       text: segments,
-    });
+    };
+
+    const { markdown } = await fetchMarkdown(page.id);
+    let body = String(markdown || "").trim();
+    if (body) {
+      const dir = path.join(TIL_ASSETS, shortid);
+      const asset = await downloadAssets(body, dir, shortid);
+      body = asset.markdown.trim();
+      item.body = body;
+      if (asset.count) item.dir = shortid; // 그림이 있을 때만 폴더를 가리킵니다
+    }
+
+    items.push(item);
   }
 
   // 최신이 위로. 같은 날은 만든 순서의 반대(나중에 쓴 것이 위)로 둡니다.
@@ -422,8 +440,20 @@ async function syncTil() {
   if (!DRY) {
     await mkdir(path.dirname(TIL_OUT), { recursive: true });
     await writeFile(TIL_OUT, JSON.stringify({ items }, null, 2) + "\n");
+
+    // Notion 에서 지운 TIL 의 그림 폴더는 content/til 에서도 지웁니다.
+    const kept = new Set(items.filter((i) => i.dir).map((i) => i.dir));
+    if (existsSync(TIL_ASSETS)) {
+      for (const e of await readdir(TIL_ASSETS, { withFileTypes: true })) {
+        if (e.isDirectory() && !kept.has(e.name)) {
+          await rm(path.join(TIL_ASSETS, e.name), { recursive: true, force: true });
+          say(`  지움  til/${e.name} (TIL 에 없습니다)`);
+        }
+      }
+    }
   }
-  say(`  ${DRY ? "[미리보기] " : ""}TIL ${items.length}개`);
+  const withBody = items.filter((i) => i.body).length;
+  say(`  ${DRY ? "[미리보기] " : ""}TIL ${items.length}개 (본문 있는 것 ${withBody}개)`);
 }
 
 /* ── 메인 ───────────────────────────────────────────────── */

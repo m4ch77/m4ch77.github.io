@@ -40,7 +40,7 @@ for f in *.html *.css *.js *.svg *.txt *.webmanifest; do
   cp "$f" "$OUT/"
 done
 
-for d in assets .well-known writing; do
+for d in assets .well-known writing til; do
   if [ -d "$d" ]; then
     cp -R "$d" "$OUT/"
   fi

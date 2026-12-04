@@ -1220,9 +1220,10 @@
     /* 한 섹션은 한 화면이라(design.md 1절), 기본 목록은 최근 몇 건만
        보여줍니다. 지난 기록은 잔디에서 그날을 눌러 봅니다. */
     var RECENT = 5;
-    // 목록은 빌드가 최신순으로 써 둡니다. 앞의 몇 건만 남깁니다.
+    // 허브(잔디가 있는 곳)에서만 최근 몇 건으로 자릅니다. /til 전체 목록
+    // 페이지에는 잔디가 없으므로 전부 보여줍니다.
     // (JS 가 없으면 전부 보입니다. 그쪽이 안 보이는 것보다 낫습니다)
-    items.forEach(function (li, i) { li.hidden = i >= RECENT; });
+    if (heat) items.forEach(function (li, i) { li.hidden = i >= RECENT; });
 
     // "TIL 2 · 글 1" — 쪽지와 필터 줄에 같이 씁니다.
     function breakdown(k) {
@@ -1438,6 +1439,76 @@
       num("#til-streak", streak);
     };
     observeOnce([$("#til-total") || document.body], run, { threshold: 0.4 });
+  })();
+
+  /* ══ 11c TIL 펼치기 ════════════════════════════════════
+     페이지에 내용을 적은 TIL 은 제목 한 줄만 보이고, 누르면 그 자리에서
+     본문이 펼쳐집니다(명령어 메모 등). FAQ 와 같은 높이 애니메이션을
+     씁니다. 따로 페이지로 넘어가지 않아 "그날의 메모" 느낌이 남습니다. */
+  (function tilExpand() {
+    var toggles = $$(".til-toggle");
+    if (!toggles.length) return;
+
+    toggles.forEach(function (btn) {
+      var panel = document.getElementById(btn.getAttribute("aria-controls"));
+      if (!panel) return;
+
+      var animating = false;
+
+      function open() {
+        panel.hidden = false;
+        btn.setAttribute("aria-expanded", "true");
+        btn.closest(".til-item").classList.add("is-open");
+        if (reduceMotion) return;
+        animating = true;
+        quietHeader(900);
+        var target = panel.scrollHeight;
+        panel.style.height = "0px";
+        requestAnimationFrame(function () {
+          panel.style.transition = "height 360ms cubic-bezier(0.22,1,0.36,1)";
+          panel.style.height = target + "px";
+        });
+        var done = function () {
+          panel.removeEventListener("transitionend", onEnd);
+          panel.style.transition = "";
+          panel.style.height = "auto";
+          animating = false;
+        };
+        var onEnd = function (e) { if (e.target === panel && e.propertyName === "height") done(); };
+        panel.addEventListener("transitionend", onEnd);
+        setTimeout(done, 500);
+      }
+
+      function close() {
+        btn.setAttribute("aria-expanded", "false");
+        var item = btn.closest(".til-item");
+        if (reduceMotion) { panel.hidden = true; item.classList.remove("is-open"); return; }
+        animating = true;
+        quietHeader(900);
+        panel.style.height = panel.scrollHeight + "px";
+        requestAnimationFrame(function () {
+          panel.style.transition = "height 300ms cubic-bezier(0.22,1,0.36,1)";
+          panel.style.height = "0px";
+        });
+        var done = function () {
+          panel.removeEventListener("transitionend", onEnd);
+          panel.style.transition = "";
+          panel.style.height = "";
+          panel.hidden = true;
+          item.classList.remove("is-open");
+          animating = false;
+        };
+        var onEnd = function (e) { if (e.target === panel && e.propertyName === "height") done(); };
+        panel.addEventListener("transitionend", onEnd);
+        setTimeout(done, 460);
+      }
+
+      btn.addEventListener("click", function () {
+        if (animating) return;
+        if (btn.getAttribute("aria-expanded") === "true") close();
+        else open();
+      });
+    });
   })();
 
   /* ══ 11b 푸터 워드마크 ─ 내려올수록 벌어집니다 ═════════ */

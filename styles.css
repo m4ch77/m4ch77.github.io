@@ -1745,6 +1745,72 @@ button.til-cell.is-sel {
 .til-post:hover .til-post-go,
 .til-post:focus-visible .til-post-go { stroke: var(--accent); transform: translateX(3px); }
 
+/* 펼칠 수 있는 TIL (페이지에 내용을 적은 것) */
+.til-toggle {
+  display: flex;
+  align-items: baseline;
+  gap: 0.4rem 0.7rem;
+  flex-wrap: wrap;
+  width: 100%;
+  text-align: left;
+  color: inherit;
+  cursor: pointer;
+}
+.til-toggle .til-text { transition: color var(--t-fast); }
+.til-toggle:hover .til-text,
+.til-toggle:focus-visible .til-text { color: var(--fg); }
+.til-caret {
+  width: 13px;
+  height: 13px;
+  margin-left: auto;
+  align-self: center;
+  flex-shrink: 0;
+  fill: none;
+  stroke: var(--faint);
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: transform var(--t), stroke var(--t-fast);
+}
+.til-toggle:hover .til-caret { stroke: var(--accent); }
+.til-item.is-open .til-caret { transform: rotate(180deg); stroke: var(--accent); }
+
+/* 펼쳐지는 본문. 높이는 main.js 가 애니메이션합니다. */
+.til-panel {
+  overflow: hidden;
+}
+.til-panel[hidden] { display: none; }
+/* 글 본문(.wr-prose)을 그대로 쓰되, 목록 안이라 조금 작고 촘촘하게. */
+.til-item .til-panel.wr-prose {
+  max-width: none;
+  font-size: 0.92rem;
+  line-height: 1.7;
+  padding: 0.3rem 0 1.1rem;
+}
+.til-item .til-panel.wr-prose > :first-child { margin-top: 0.4rem; }
+.til-item .til-panel.wr-prose pre { font-size: 0.8rem; }
+
+/* 허브에서 /til 전체 목록으로 가는 링크 */
+.til-all {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  margin-top: 1.4rem;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.04em;
+  color: var(--dim);
+  transition: color var(--t-fast), gap var(--t-fast);
+}
+.til-all:hover { color: var(--accent); gap: 0.8rem; }
+.til-all svg { width: 13px; height: 13px; fill: none; stroke: currentColor; stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; }
+
+/* /til 전체 목록 페이지 */
+.til-page { padding-block: clamp(5rem, 12vh, 8rem) clamp(3rem, 8vh, 5rem); }
+.til-page-head { margin-bottom: clamp(1.6rem, 4vw, 2.6rem); }
+.til-page-head .section-title { margin-bottom: 0; }
+.til-page .til-list { margin-top: 0; }
+
 /* ══ 7d. FAQ ═════════════════════════════════════════════ */
 .faq { border-top: 1px solid var(--line); }
 .faq-item { border-bottom: 1px solid var(--line); }

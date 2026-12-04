@@ -25,7 +25,7 @@ import {
   readingMinutes,
   excerptFrom,
 } from "./markdown.mjs";
-import { feedPage, postPage, rss, hubCards, tilItems } from "./templates.mjs";
+import { feedPage, postPage, rss, hubCards, tilItems, tilPage } from "./templates.mjs";
 import * as notion from "./notion.mjs";
 import { readImageSizes } from "./images.mjs";
 
@@ -45,6 +45,7 @@ const CONTENT_DIRS = [
 ];
 
 const OUT = path.join(ROOT, "writing");
+const TIL_OUT = path.join(ROOT, "til");
 const KATEX_DIST = path.join(ROOT, "node_modules", "katex", "dist");
 
 const withDrafts = process.argv.includes("--drafts");
@@ -338,8 +339,13 @@ async function main() {
   }
   say(`  ${posts.length} 편`);
 
+  const tils = await loadTil();
+
   say("▸ 렌더러 준비");
-  const langs = collectFenceLangs(posts.map((p) => p.source));
+  // 글과 TIL 본문에 쓰인 코드 언어를 모두 모아 한 번에 준비합니다.
+  const langs = collectFenceLangs(
+    posts.map((p) => p.source).concat(tils.map((t) => t.body || "")),
+  );
   say(`  코드 언어 ${langs.length ? langs.join(", ") : "(없음)"}`);
   const { md } = await createRenderer(langs);
 
@@ -353,6 +359,33 @@ async function main() {
     if (out.hasMath) mathCount++;
     say(`  ${p.slug}  [${p.origin}]  ${p.minutes}분  ${p.toc.length}절${out.hasMath ? "  수식" : ""}`);
   }
+
+  // TIL 본문(페이지 안에 적은 내용)을 HTML 로 바꿉니다. 제목 한 줄은
+  // 펼치기 전 요약이고, 이 HTML 이 펼쳤을 때 보이는 내용입니다.
+  let tilBodies = 0;
+  for (const t of tils) {
+    if (!t.body) continue;
+    const norm = notion.normalize(t.body, { hasFrontmatter: true, blocks: true });
+    const imageSizes = t.dir
+      ? await readImageSizes(path.join(ROOT, "content", "til", t.dir))
+      : {};
+    const out = render(md, norm.body, { imageSizes });
+    let html = out.html;
+    if (t.dir) {
+      // 그림은 파일 이름만 남아 있습니다. 허브(루트)와 /til 양쪽에서 맞도록
+      // 절대 경로로 바꿉니다.
+      html = html.replace(
+        /(<img\b[^>]*\bsrc=")(?!https?:|\/|data:)([^"]+)"/g,
+        (m, pre, name) => `${pre}/til/${t.dir}/${name}"`,
+      );
+    }
+    if (out.hasMath) {
+      say(`  ! TIL(${t.date}) 에 수식이 있지만 TIL 에서는 아직 수식을 꾸미지 않습니다.`);
+    }
+    t.html = html;
+    tilBodies++;
+  }
+  if (tilBodies) say(`  TIL 본문 ${tilBodies}개 변환`);
 
   say("▸ 쓰기");
   await rm(OUT, { recursive: true, force: true });
@@ -418,9 +451,28 @@ async function main() {
   const injected = await injectHub(posts);
   say(`  허브 캐러셀 ${injected ? "갱신" : "그대로"}`);
 
-  const tils = await loadTil();
+  // TIL 산출물: /til 전체 목록 페이지와, 본문에 딸린 그림.
+  await rm(TIL_OUT, { recursive: true, force: true });
+  await mkdir(TIL_OUT, { recursive: true });
+  let tilAssets = 0;
+  const TIL_SRC = path.join(ROOT, "content", "til");
+  for (const t of tils) {
+    if (!t.dir) continue;
+    const from = path.join(TIL_SRC, t.dir);
+    if (!existsSync(from)) continue;
+    const to = path.join(TIL_OUT, t.dir);
+    await mkdir(to, { recursive: true });
+    for (const e of await readdir(from, { withFileTypes: true })) {
+      if (/\.(md|markdown)$/i.test(e.name)) continue;
+      await cp(path.join(from, e.name), path.join(to, e.name), { recursive: true });
+      tilAssets++;
+    }
+  }
+  await writeFile(path.join(TIL_OUT, "index.html"), tilPage(tils, posts));
+
   const tilChanged = await injectTil(tils, posts);
   say(`  허브 TIL ${tils.length}개 + 글 ${posts.length}편 ${tilChanged ? "갱신" : "그대로"}`);
+  say(`  /til 전체 목록 + 그림 ${tilAssets}개`);
 
   // 결과 요약
   const files = [];

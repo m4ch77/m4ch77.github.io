@@ -23,6 +23,9 @@ deploy/config.sh
 # 글 원본이 커밋되지 않습니다.
 /_site/
 /writing/
+# /til/ 은 content/til.json 과 content/til/ 에서 만들어집니다. 원본이 아닙니다.
+# (원본인 content/til/ 은 위 슬래시 규칙 덕에 무시되지 않습니다)
+/til/
 
 # ── OS · 에디터 ─────────────────────────────────────────
 .DS_Store

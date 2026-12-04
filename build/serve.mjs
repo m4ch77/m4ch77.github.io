@@ -27,7 +27,7 @@ const HOST = "127.0.0.1";
 
 /* 배포와 같은 허용 목록 (.github/workflows/deploy.yml 과 맞춰 두세요) */
 const ROOT_FILE_OK = /\.(html|css|js|svg|txt|webmanifest)$/i;
-const OK_DIRS = ["assets", ".well-known", "writing"];
+const OK_DIRS = ["assets", ".well-known", "writing", "til"];
 
 const MIME = {
   ".html": "text/html; charset=utf-8",

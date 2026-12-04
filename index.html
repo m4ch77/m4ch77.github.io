@@ -27,6 +27,8 @@
 <!-- 토큰(공용) → 이 사이트의 스타일 순서로 불러옵니다 -->
 <link rel="stylesheet" href="theme.css">
 <link rel="stylesheet" href="styles.css">
+<!-- TIL 을 펼치면 글과 같은 마크다운(.wr-prose)이 나오므로 함께 불러옵니다 -->
+<link rel="stylesheet" href="writing.css">
 
 <script>
   (function () {
@@ -381,66 +383,66 @@
         <!-- build:posts:start -->
 
           <li class="bcard" data-reveal="slide">
-            <a class="bcard-hit" href="/writing/calling-convention" data-cursor-label="읽기" data-cursor-label-en="Read" data-cursor-box>
+            <a class="bcard-hit" href="/writing/return-to-library" data-cursor-label="읽기" data-cursor-label-en="Read" data-cursor-box>
               <span class="bcard-media">
                 <img src="assets/cover-01.svg" alt="" width="960" height="600" loading="lazy" decoding="async">
               </span>
               <span class="bcard-body">
-                <span class="bcard-meta"><span class="bcard-date">2026.11.30</span><i>·</i><span>1<span data-en="min">분</span></span></span>
-                <span class="bcard-title">calling convention</span>
-                <span class="bcard-excerpt">함수 호출 규약 정리</span>
-                <span class="wr-tags"><span class="tag">#Knowledge</span></span>
+                <span class="bcard-meta"><span class="bcard-date">2026.12.04</span><i>·</i><span>3<span data-en="min">분</span></span></span>
+                <span class="bcard-title">Return_to_Library</span>
+                <span class="bcard-excerpt">Return_to_Library 문제 풀이</span>
+                <span class="wr-tags"><span class="tag">#Wargame</span></span>
               </span>
             </a>
           </li>
           <li class="bcard" data-reveal="slide">
-            <a class="bcard-hit" href="/writing/basic-exploitation-000" data-cursor-label="읽기" data-cursor-label-en="Read" data-cursor-box>
+            <a class="bcard-hit" href="/writing/ssp-000" data-cursor-label="읽기" data-cursor-label-en="Read" data-cursor-box>
               <span class="bcard-media">
                 <img src="assets/cover-02.svg" alt="" width="960" height="600" loading="lazy" decoding="async">
               </span>
               <span class="bcard-body">
-                <span class="bcard-meta"><span class="bcard-date">2026.11.29</span><i>·</i><span>4<span data-en="min">분</span></span></span>
-                <span class="bcard-title">basic_exploitation_000</span>
-                <span class="bcard-excerpt">0x80 크기의 버퍼를 생성하고 해당 버퍼의 주소를 출력해준다. 출력 후 버퍼에 최대 141 길이의 문자열을 입력 받을 수 있다. 해당 프로그램에는 보호기법이 걸려있지 않다. 해당 프로그램은 버퍼 크기보다 더 많은 입력값을 받아 bof가 발생하며, 카나리가 없어 리턴 값을 조작할 수…</span>
+                <span class="bcard-meta"><span class="bcard-date">2026.12.02</span><i>·</i><span>2<span data-en="min">분</span></span></span>
+                <span class="bcard-title">ssp_000</span>
+                <span class="bcard-excerpt">ssp_000 문제 풀이</span>
                 <span class="wr-tags"><span class="tag">#Wargame</span></span>
               </span>
             </a>
           </li>
           <li class="bcard" data-reveal="slide">
-            <a class="bcard-hit" href="/writing/cat-jump" data-cursor-label="읽기" data-cursor-label-en="Read" data-cursor-box>
+            <a class="bcard-hit" href="/writing/ssp-001" data-cursor-label="읽기" data-cursor-label-en="Read" data-cursor-box>
               <span class="bcard-media">
                 <img src="assets/cover-03.svg" alt="" width="960" height="600" loading="lazy" decoding="async">
               </span>
               <span class="bcard-body">
-                <span class="bcard-meta"><span class="bcard-date">2026.11.27</span><i>·</i><span>4<span data-en="min">분</span></span></span>
-                <span class="bcard-title">cat_jump</span>
-                <span class="bcard-excerpt">rand() 함수의 seed를 time(NULL)로 지정하고 rand() 값을 2로 나누어 장애물의 위치를 0또는 1로 값을 정한 뒤에 왼쪽 점프를 h, 오른쪽 점프를 l로 입력받는다. 캣닢이 있으면 장애물이 있더라도 넘어가며, 아까 구한 장애물 값과 비교하여 해당 방향에 장애물이…</span>
+                <span class="bcard-meta"><span class="bcard-date">2026.12.02</span><i>·</i><span>4<span data-en="min">분</span></span></span>
+                <span class="bcard-title">ssp_001</span>
+                <span class="bcard-excerpt">ssp_001 문제 풀이</span>
                 <span class="wr-tags"><span class="tag">#Wargame</span></span>
               </span>
             </a>
           </li>
           <li class="bcard" data-reveal="slide">
-            <a class="bcard-hit" href="/writing/sane-env" data-cursor-label="읽기" data-cursor-label-en="Read" data-cursor-box>
+            <a class="bcard-hit" href="/writing/basic-exploitation-001" data-cursor-label="읽기" data-cursor-label-en="Read" data-cursor-box>
               <span class="bcard-media">
                 <img src="assets/cover-04.svg" alt="" width="960" height="600" loading="lazy" decoding="async">
               </span>
               <span class="bcard-body">
-                <span class="bcard-meta"><span class="bcard-date">2026.11.19</span><i>·</i><span>3<span data-en="min">분</span></span></span>
-                <span class="bcard-title">sane-env</span>
-                <span class="bcard-excerpt">switch case 1번인 1. set environment variable 코드 구조는 name, value를 입력받아 setenv() 함수로 환경 변수를 등록하는 과정이다. (10은 줄바꿈으로, 마지막 글자가 개행이면 null로 바꿔주는 코드이다.) 2번의 2. unset…</span>
+                <span class="bcard-meta"><span class="bcard-date">2026.12.01</span><i>·</i><span>2<span data-en="min">분</span></span></span>
+                <span class="bcard-title">basic_exploitation_001</span>
+                <span class="bcard-excerpt">basic_exploitation_001 문제풀이</span>
                 <span class="wr-tags"><span class="tag">#Wargame</span></span>
               </span>
             </a>
           </li>
           <li class="bcard" data-reveal="slide">
-            <a class="bcard-hit" href="/writing/out-of-bound" data-cursor-label="읽기" data-cursor-label-en="Read" data-cursor-box>
+            <a class="bcard-hit" href="/writing/shell-basic" data-cursor-label="읽기" data-cursor-label-en="Read" data-cursor-box>
               <span class="bcard-media">
                 <img src="assets/cover-05.svg" alt="" width="960" height="600" loading="lazy" decoding="async">
               </span>
               <span class="bcard-body">
-                <span class="bcard-meta"><span class="bcard-date">2026.11.17</span><i>·</i><span>2<span data-en="min">분</span></span></span>
-                <span class="bcard-title">out_of_bound</span>
-                <span class="bcard-excerpt">전역 변수에서 name(16바이트), command(포인터 변수로 40바이트)로 구성되어 있고, main 함수에서 name을 read로 입력받고 idx를 입력받아 해당 인덱스의 저장된 주소의 명령어를 system()으로 실행하는 구조이다. 문제의 이름과 같이 입력받은 idx를 검사하지…</span>
+                <span class="bcard-meta"><span class="bcard-date">2026.12.01</span><i>·</i><span>5<span data-en="min">분</span></span></span>
+                <span class="bcard-title">shell_basic</span>
+                <span class="bcard-excerpt">shell_basic 문제 풀이</span>
                 <span class="wr-tags"><span class="tag">#Wargame</span></span>
               </span>
             </a>
@@ -516,22 +518,77 @@
       </p>
 
       <ol class="til-list" id="til-list"><!-- build:til:start -->
+        <li class="til-item is-post" data-til="2026-12-04" data-til-weight="2" data-reveal>
+          <time class="til-date" datetime="2026-12-04"></time>
+          <a class="til-post" href="/writing/return-to-library" data-cursor-label="읽기" data-cursor-label-en="Read">
+            <span class="til-kind" data-en="Post">글</span>
+            <span class="til-post-main">
+              <span class="til-post-title">Return_to_Library</span>
+              <span class="til-post-excerpt">Return_to_Library 문제 풀이</span>
+            </span>
+            <svg class="til-post-go" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5"/></svg>
+          </a>
+        </li>
+        <li class="til-item" data-til="2026-12-04" data-reveal>
+          <time class="til-date" datetime="2026-12-04"></time>
+          <span class="til-body">
+            <span class="til-text">pwntools 꿀팁</span>
+          </span>
+        </li>
+        <li class="til-item is-post" data-til="2026-12-02" data-til-weight="2" data-reveal>
+          <time class="til-date" datetime="2026-12-02"></time>
+          <a class="til-post" href="/writing/ssp-000" data-cursor-label="읽기" data-cursor-label-en="Read">
+            <span class="til-kind" data-en="Post">글</span>
+            <span class="til-post-main">
+              <span class="til-post-title">ssp_000</span>
+              <span class="til-post-excerpt">ssp_000 문제 풀이</span>
+            </span>
+            <svg class="til-post-go" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5"/></svg>
+          </a>
+        </li>
+        <li class="til-item is-post" data-til="2026-12-02" data-til-weight="2" data-reveal>
+          <time class="til-date" datetime="2026-12-02"></time>
+          <a class="til-post" href="/writing/ssp-001" data-cursor-label="읽기" data-cursor-label-en="Read">
+            <span class="til-kind" data-en="Post">글</span>
+            <span class="til-post-main">
+              <span class="til-post-title">ssp_001</span>
+              <span class="til-post-excerpt">ssp_001 문제 풀이</span>
+            </span>
+            <svg class="til-post-go" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5"/></svg>
+          </a>
+        </li>
+        <li class="til-item is-post" data-til="2026-12-01" data-til-weight="2" data-reveal>
+          <time class="til-date" datetime="2026-12-01"></time>
+          <a class="til-post" href="/writing/basic-exploitation-001" data-cursor-label="읽기" data-cursor-label-en="Read">
+            <span class="til-kind" data-en="Post">글</span>
+            <span class="til-post-main">
+              <span class="til-post-title">basic_exploitation_001</span>
+              <span class="til-post-excerpt">basic_exploitation_001 문제풀이</span>
+            </span>
+            <svg class="til-post-go" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5"/></svg>
+          </a>
+        </li>
+        <li class="til-item is-post" data-til="2026-12-01" data-til-weight="2" data-reveal>
+          <time class="til-date" datetime="2026-12-01"></time>
+          <a class="til-post" href="/writing/shell-basic" data-cursor-label="읽기" data-cursor-label-en="Read">
+            <span class="til-kind" data-en="Post">글</span>
+            <span class="til-post-main">
+              <span class="til-post-title">shell_basic</span>
+              <span class="til-post-excerpt">shell_basic 문제 풀이</span>
+            </span>
+            <svg class="til-post-go" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5"/></svg>
+          </a>
+        </li>
         <li class="til-item is-post" data-til="2026-11-30" data-til-weight="2" data-reveal>
           <time class="til-date" datetime="2026-11-30"></time>
           <a class="til-post" href="/writing/calling-convention" data-cursor-label="읽기" data-cursor-label-en="Read">
             <span class="til-kind" data-en="Post">글</span>
             <span class="til-post-main">
-              <span class="til-post-title">calling convention</span>
+              <span class="til-post-title">x86/x64 함수 호출 규약 (System V ABI)</span>
               <span class="til-post-excerpt">함수 호출 규약 정리</span>
             </span>
             <svg class="til-post-go" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5"/></svg>
           </a>
-        </li>
-        <li class="til-item" data-til="2026-11-30" data-reveal>
-          <time class="til-date" datetime="2026-11-30"></time>
-          <span class="til-body">
-            <span class="til-text">test</span>
-          </span>
         </li>
         <li class="til-item is-post" data-til="2026-11-29" data-til-weight="2" data-reveal>
           <time class="til-date" datetime="2026-11-29"></time>
@@ -539,7 +596,7 @@
             <span class="til-kind" data-en="Post">글</span>
             <span class="til-post-main">
               <span class="til-post-title">basic_exploitation_000</span>
-              <span class="til-post-excerpt">0x80 크기의 버퍼를 생성하고 해당 버퍼의 주소를 출력해준다. 출력 후 버퍼에 최대 141 길이의 문자열을 입력 받을 수 있다. 해당 프로그램에는 보호기법이 걸려있지 않다. 해당 프로그램은 버퍼 크기보다 더 많은 입력값을 받아 bof가 발생하며, 카나리가 없어 리턴 값을 조작할 수…</span>
+              <span class="til-post-excerpt">basic_exploitation_000 문제 풀이</span>
             </span>
             <svg class="til-post-go" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5"/></svg>
           </a>
@@ -550,7 +607,7 @@
             <span class="til-kind" data-en="Post">글</span>
             <span class="til-post-main">
               <span class="til-post-title">cat_jump</span>
-              <span class="til-post-excerpt">rand() 함수의 seed를 time(NULL)로 지정하고 rand() 값을 2로 나누어 장애물의 위치를 0또는 1로 값을 정한 뒤에 왼쪽 점프를 h, 오른쪽 점프를 l로 입력받는다. 캣닢이 있으면 장애물이 있더라도 넘어가며, 아까 구한 장애물 값과 비교하여 해당 방향에 장애물이…</span>
+              <span class="til-post-excerpt">cat_jump 문제 풀이</span>
             </span>
             <svg class="til-post-go" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5"/></svg>
           </a>
@@ -561,7 +618,7 @@
             <span class="til-kind" data-en="Post">글</span>
             <span class="til-post-main">
               <span class="til-post-title">sane-env</span>
-              <span class="til-post-excerpt">switch case 1번인 1. set environment variable 코드 구조는 name, value를 입력받아 setenv() 함수로 환경 변수를 등록하는 과정이다. (10은 줄바꿈으로, 마지막 글자가 개행이면 null로 바꿔주는 코드이다.) 2번의 2. unset…</span>
+              <span class="til-post-excerpt">sane-env 문제 풀이</span>
             </span>
             <svg class="til-post-go" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5"/></svg>
           </a>
@@ -572,12 +629,17 @@
             <span class="til-kind" data-en="Post">글</span>
             <span class="til-post-main">
               <span class="til-post-title">out_of_bound</span>
-              <span class="til-post-excerpt">전역 변수에서 name(16바이트), command(포인터 변수로 40바이트)로 구성되어 있고, main 함수에서 name을 read로 입력받고 idx를 입력받아 해당 인덱스의 저장된 주소의 명령어를 system()으로 실행하는 구조이다. 문제의 이름과 같이 입력받은 idx를 검사하지…</span>
+              <span class="til-post-excerpt">out_of_bound 문제 풀이</span>
             </span>
             <svg class="til-post-go" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5"/></svg>
           </a>
         </li>
         <!-- build:til:end --></ol>
+
+      <a class="til-all" href="/til" data-cursor-label="전체" data-cursor-label-en="All">
+        <span data-en="See all TIL">전체 TIL 보기</span>
+        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5"/></svg>
+      </a>
     </div>
   </section>
 

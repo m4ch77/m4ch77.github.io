@@ -513,15 +513,60 @@ export function tilItems(tils, posts) {
       }
       const t = r.t;
       const tags = (t.tags || []).map((g) => `<span class="til-tag">${esc(g)}</span>`).join("");
+      const line = `${tags}<span class="til-text">${tilText(t.text)}</span>`;
+
+      // 페이지에 적은 내용이 있으면 펼칠 수 있게 합니다. 없으면 한 줄로 끝.
+      if (t.html) {
+        const pid = "til-p-" + String(t.id || "").replace(/-/g, "").slice(0, 12);
+        return `
+        <li class="til-item is-note" data-til="${d}" data-reveal>
+          <time class="til-date" datetime="${d}"></time>
+          <div class="til-body">
+            <button class="til-toggle" type="button" aria-expanded="false" aria-controls="${pid}"
+                    data-cursor-label="펼치기" data-cursor-label-en="Expand">
+              ${line}
+              <svg class="til-caret" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4"/></svg>
+            </button>
+            <div class="til-panel wr-prose" id="${pid}" hidden>${t.html}</div>
+          </div>
+        </li>`;
+      }
       return `
         <li class="til-item" data-til="${d}" data-reveal>
           <time class="til-date" datetime="${d}"></time>
           <span class="til-body">
-            ${tags}<span class="til-text">${tilText(t.text)}</span>
+            ${line}
           </span>
         </li>`;
     })
     .join("");
+}
+
+/* ══ TIL 전체 목록 (/til) ══════════════════════════════════
+   허브는 최근 몇 개만 보여줍니다. 여기는 전부 모아 둡니다.
+   잔디·필터 없이 목록과 펼치기만. (main.js 의 til() 는 #til-heat 가
+   없으면 최근 자르기를 건너뛰어 전부 보여줍니다.) */
+export function tilPage(tils, posts) {
+  const main = `
+  <article class="til-page">
+    <div class="shell">
+      <header class="til-page-head">
+        <p class="section-kicker"><span class="num">·</span> TIL</p>
+        <h1 class="section-title">Today I <span class="thin">Learned</span></h1>
+      </header>
+      <ol class="til-list" id="til-list">
+        ${tilItems(tils, posts)}
+      </ol>
+    </div>
+  </article>`;
+
+  return shell({
+    title: "TIL — m4ch77",
+    description: "매일 배운 것을 한 줄로, 길어지면 펼쳐서. 그리고 그날 쓴 글.",
+    canonical: `${SITE}/til`,
+    main,
+    depth: 1,
+  });
 }
 
 export function hubCards(posts) {
