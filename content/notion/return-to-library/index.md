@@ -18,9 +18,9 @@ PIE,Full RELRO를 제외한 보호 기법들이 걸려있다.
 해당 문제는 NX가 켜져있어 bof가 발생해 버퍼에 쉘 코드를 입력하고 실행해도 실행되지 않는다.
 하지만 system() 함수를 사용하여 system@plt 주소가 있고, “/bin/sh” 문자열이 남아 있으며, 결정적으로 카나리 릭 및 bof가 가능하여 카나리를 릭하고 bof로 system(”/bin/sh”) 호출이 가능하다.
 # Exploit
-![disas canary](29b01784ad.png)
+![disass canary](29b01784ad.png)
 함수 프롤로그를 보면 지역 변수 공간을 0x40을 할당하고 카나리를 `rbp-0x8` 에 할당하는 것을 알 수 있고,
-![disas setting buf](e5a50d1ce4.png)
+![disass input buf](e5a50d1ce4.png)
 buf는 `rbp-0x40`에 할당하는 것을 알 수 있다, 따라서 buf ↔ 카나리의 차이는 0x38 크기의 차이가 난다.
 ```python
 from pwn import *
