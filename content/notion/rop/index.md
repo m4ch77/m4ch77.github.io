@@ -61,7 +61,10 @@ payload2 = (b'A'*0x38)+canary+(b'A'*0x8)+pop_rdi_ret+binsh_addr+ret+system_addr
 p.sendlineafter(b'Buf: ', payload2)
 p.interactive()
 ```
-따라서 buf와 카나리 사이의 값은 0x38로 버퍼를 채워 출력 값의 노출된 카나리를 릭하여 두 번째 입력에서는 bof, 카나리를 이용하여 puts() 함수 got에 저장된 주소 값을 출력하기 위해 가젯 pop rdi ; ret을 이용하여 puts@plt(puts@got)를 만들고, return 값을 
+따라서 첫 번째 입력에서는 카나리를 릭하기 위해 버퍼와 카나리 간격을 패딩하여 입력한다.<br>해당 값이 출력되면 카나리가 노출되어 릭할 수 있다.
+두 번째 입력에서는 bof와 카나리를 이용하여 puts() 함수의 got에 저장된 주소를 릭하기 위해 ROP 가젯들을 이용해 puts@plt(puts@got)를 실행시켜주고 main() 함수로 돌아갈 수 있도록 한다.<br>노출된 puts() 함수의 주소를 libc에서 찾은 오프셋으로 빼주면 libc base 주소를 알 수 있고, libc에서 얻은 system() 함수 오프셋과 “/bin/sh” 문자열 오프셋을 더하여 실제 주소를 얻을 수 있다.
+세 번째 입력에서는 얻은 함수들을 이용하여 ROP 가젯을 이용해 system(”/bin/sh”)을 실행시켜 쉘을 실행시키는 코드이다.
+따라서 해당 코드를 실행시키면
 ![](c1f9a380a4.png)
 플래그를 얻을 수 있다.
 # Notes
