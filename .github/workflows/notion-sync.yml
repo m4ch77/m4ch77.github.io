@@ -67,11 +67,27 @@ jobs:
         with:
           node-version: "22"
 
+      # 종료 코드 75 = 일시적인 실패 (Notion 이 잠시 바쁨 · 연결 끊김).
+      # 받다 만 파일을 되돌리고 성공으로 끝냅니다. 실패로 끝내면 GitHub 이
+      # 실패 메일을 보내는데, 5분 뒤 다음 실행이 알아서 다시 받으므로 사람이
+      # 할 일이 없습니다. 토큰 만료 같은 진짜 문제는 그대로 실패합니다.
       - name: Notion 에서 받기
+        id: fetch
         if: steps.guard.outputs.ok == 'true'
         env:
           NOTION_TOKEN: ${{ secrets.NOTION_TOKEN }}
-        run: node build/notion-sync.mjs
+        run: |
+          set +e
+          node build/notion-sync.mjs
+          code=$?
+          set -e
+          if [ "$code" -eq 75 ]; then
+            git checkout -- content/ 2>/dev/null || true
+            git clean -fdq -- content/ || true
+            echo "skip=true" >> "$GITHUB_OUTPUT"
+          elif [ "$code" -ne 0 ]; then
+            exit "$code"
+          fi
 
       # 변경 판정을 빌드보다 **먼저** 합니다.
       #
@@ -81,7 +97,7 @@ jobs:
       # 헛도는 실행이 체크아웃 + 동기화로 끝납니다.
       - name: 바뀐 것 있는지
         id: diff
-        if: steps.guard.outputs.ok == 'true'
+        if: steps.guard.outputs.ok == 'true' && steps.fetch.outputs.skip != 'true'
         run: |
           set -euo pipefail
           git config user.name  "github-actions[bot]"
@@ -110,9 +126,19 @@ jobs:
           npm ci
           npm run build
 
+      # 사람이 같은 순간에 푸시하면 이 푸시가 밀려납니다 (12-04 에 실제로
+      # 겪었습니다). 최신 내용을 받아 그 위에 다시 올립니다. 빌드가 고친
+      # index.html 처럼 커밋하지 않는 파일은 --autostash 가 잠시 치워 둡니다.
       - name: 커밋
         if: steps.diff.outputs.changed == 'true'
         run: |
           set -euo pipefail
           git commit -m "Notion 동기화 $(date -u +'%Y-%m-%d %H:%M') UTC"
-          git push
+          for i in 1 2 3; do
+            if git push; then exit 0; fi
+            echo "다른 커밋과 겹쳤습니다. 최신 내용을 받아 다시 올립니다 ($i/3)"
+            sleep $((i * 3))
+            git pull --rebase --autostash
+          done
+          echo "::error::세 번 다시 시도했지만 푸시하지 못했습니다."
+          exit 1

@@ -91,16 +91,52 @@ const readTags = (p) => {
   return [];
 };
 
+/* ── 일시적인 실패 ─────────────────────────────────────
+   Notion 이 잠깐 바쁘거나(429) 서버 쪽 오류(5xx)이거나 연결이 끊긴
+   경우는 우리가 고칠 것이 없습니다. 몇 번 다시 시도하고, 그래도 안 되면
+   이번 실행만 건너뜁니다. 5분 뒤 다음 실행이 다시 받습니다.
+
+   건너뛸 때는 종료 코드 75 로 끝냅니다. 워크플로가 이 코드를 보고
+   받다 만 파일을 되돌린 뒤 **성공으로** 끝냅니다. 그래서 실패 메일이
+   가지 않습니다. (토큰이 틀렸거나 DB 연결이 끊긴 것처럼 사람이 고쳐야
+   하는 실패는 지금처럼 실패로 끝나 메일이 갑니다.) */
+export const EXIT_TRANSIENT = 75;
+
+function skipThisRun(why) {
+  console.log(`::warning::${why} 이번 동기화는 건너뜁니다. 다음 실행(5분 뒤)에 다시 받습니다.`);
+  process.exit(EXIT_TRANSIENT);
+}
+
+const isTransient = (status) => status === 429 || (status >= 500 && status <= 599);
+
 async function notion(pathname, init = {}, { soft = false } = {}) {
-  const res = await fetch(API + pathname, {
-    ...init,
-    headers: {
-      authorization: `Bearer ${TOKEN}`,
-      "notion-version": VERSION,
-      "content-type": "application/json",
-      ...(init.headers || {}),
-    },
-  });
+  const WAITS = [2000, 6000]; // 처음 + 다시 두 번
+  let res;
+  for (let attempt = 0; ; attempt++) {
+    try {
+      res = await fetch(API + pathname, {
+        ...init,
+        headers: {
+          authorization: `Bearer ${TOKEN}`,
+          "notion-version": VERSION,
+          "content-type": "application/json",
+          ...(init.headers || {}),
+        },
+      });
+    } catch (e) {
+      // 연결 자체가 안 된 경우 (네트워크 끊김 · DNS 등)
+      if (attempt < WAITS.length) { await new Promise((r) => setTimeout(r, WAITS[attempt])); continue; }
+      skipThisRun(`Notion 에 연결하지 못했습니다 (${e.message}).`);
+    }
+    if (!isTransient(res.status)) break;
+    if (attempt < WAITS.length) {
+      // 429 면 Notion 이 알려 준 만큼 기다립니다.
+      const after = Number(res.headers.get("retry-after")) * 1000;
+      await new Promise((r) => setTimeout(r, after > 0 ? Math.min(after, 30000) : WAITS[attempt]));
+      continue;
+    }
+    skipThisRun(`Notion 이 잠시 응답하지 않습니다 (${res.status}).`);
+  }
 
   if (!res.ok) {
     const body = await res.text().catch(() => "");
@@ -255,10 +291,11 @@ function pixelSize(buf) {
 
 async function downloadAssets(markdown, dir, slug) {
   const urls = [...markdown.matchAll(/!\[([^\]]*)\]\((https?:\/\/[^)\s]+)\)/g)];
-  if (!urls.length) return { markdown, count: 0 };
+  if (!urls.length) return { markdown, count: 0, failed: 0 };
 
   let out = markdown;
   let n = 0;
+  let failed = 0;
 
   for (const [, alt, url] of urls) {
     // Notion 이 호스팅하는 것만 받습니다. 외부 이미지는 그대로 둡니다.
@@ -307,13 +344,16 @@ async function downloadAssets(markdown, dir, slug) {
       out = out.split(url).join(name);
       n++;
     } catch (e) {
-      console.error(`    그림을 받지 못했습니다 (${slug}): ${e.message}`);
-      console.error("    주소가 만료되었을 수 있습니다. 다시 실행해 보세요.");
-      process.exitCode = 1;
+      /* 실패로 끝내지 않습니다(메일이 가지 않게). 대신 부른 쪽이 이 글을
+         이번에는 쓰지 않고 지난번 것을 그대로 둡니다. 만료되는 Notion 주소가
+         그대로 커밋되면 한 시간 뒤 그림이 깨지기 때문입니다. 다음 실행이
+         새 주소로 다시 받습니다. */
+      console.log(`::warning::그림을 받지 못했습니다 (${slug}): ${e.message}. 다음 실행에 다시 받습니다.`);
+      failed++;
     }
   }
 
-  return { markdown: out, count: n };
+  return { markdown: out, count: n, failed };
 }
 
 /* ── 4. 프런트매터로 감싸기 ─────────────────────────────── */
@@ -381,6 +421,13 @@ async function syncTil() {
 
   const pages = await listPosts(TIL_SOURCE);
 
+  // 그림을 못 받은 TIL 은 지난번 것을 그대로 씁니다 (아래).
+  let previous = new Map();
+  try {
+    const old = JSON.parse(await readFile(TIL_OUT, "utf8")).items || [];
+    previous = new Map(old.map((i) => [i.id, i]));
+  } catch {}
+
   const items = [];
   const problems = [];
 
@@ -418,6 +465,14 @@ async function syncTil() {
     if (body) {
       const dir = path.join(TIL_ASSETS, shortid);
       const asset = await downloadAssets(body, dir, shortid);
+      if (asset.failed) {
+        // 만료되는 주소가 커밋되지 않게, 지난번 것을 그대로 둡니다.
+        // 처음 받는 TIL 이면 본문 없이 한 줄로 두고 다음 실행에 채웁니다.
+        const prev = previous.get(page.id);
+        say(`  보류  TIL ${date}  그림 ${asset.failed}개를 못 받아 ${prev ? "지난번 것을 씁니다" : "다음 실행에 본문을 채웁니다"}`);
+        items.push(prev || item);
+        continue;
+      }
       body = asset.markdown.trim();
       item.body = body;
       if (asset.count) item.dir = shortid; // 그림이 있을 때만 폴더를 가리킵니다
@@ -513,6 +568,14 @@ async function main() {
     const dir = path.join(OUT, slug);
     const asset = await downloadAssets(markdown, dir, slug);
     assets += asset.count;
+
+    /* 그림을 하나라도 못 받았으면 이번에는 이 글을 쓰지 않습니다.
+       지난번에 받은 글이 있으면 그대로 사이트에 남고, 처음 받는 글이면
+       다음 실행에 나타납니다. */
+    if (asset.failed) {
+      say(`  보류  ${slug}  그림 ${asset.failed}개를 못 받아 다음 실행으로 미룹니다`);
+      continue;
+    }
 
     const body =
       frontmatter({
