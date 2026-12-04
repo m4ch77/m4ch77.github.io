@@ -1,10 +1,11 @@
 {
-  "next": 6,
+  "next": 7,
   "byId": {
     "410830f6-6e3d-80c3-90f4-f5d702391a37": "page1",
     "428830f6-6e3d-8026-b4b1-daeaf88b770f": "page2",
     "429830f6-6e3d-80a6-8fa7-d5f03ae15a3d": "page3",
     "42a830f6-6e3d-8000-ae22-c70478373bde": "page4",
-    "42a830f6-6e3d-80f6-93ba-fab0c51084af": "page5"
+    "42a830f6-6e3d-80f6-93ba-fab0c51084af": "page5",
+    "42c830f6-6e3d-805c-9585-e7539b2dcc04": "page6"
   }
 }
