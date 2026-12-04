@@ -8,7 +8,8 @@
         {
           "text": "pwntools 꿀팁"
         }
-      ]
+      ],
+      "body": "특정 개수의 바이트만 받고 싶을 때: recvn(`length`) \\[ex: p.recvn(`5`)\\]\n바이너리에서 문자열 주소를 찾고 싶을 때: search(b”`str`”) \\[ex: next(e.search(b”`/bin/sh`”))\\]\nROPgadget으로 코드 주소 찾고 싶을 때: ROPgadget --binary `file` --re “`gadget`” \\[ex: ROPgadget --binary `rtl` --re \"`ret`”\\]"
     }
   ]
 }
