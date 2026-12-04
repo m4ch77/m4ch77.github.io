@@ -18,6 +18,10 @@ PIE,Full RELRO를 제외한 보호 기법들이 걸려있다.
 해당 문제는 NX가 켜져있어 bof가 발생해 버퍼에 쉘 코드를 입력하고 실행해도 실행되지 않는다.
 하지만 system() 함수를 사용하여 system@plt 주소가 있고, “/bin/sh” 문자열이 남아 있으며, 결정적으로 카나리 릭 및 bof가 가능하여 카나리를 릭하고 bof로 system(”/bin/sh”) 호출이 가능하다.
 # Exploit
+![](5d5d6030db.png)
+<empty-block/>
+<empty-block/>
+<empty-block/>
 ```python
 from pwn import *
 
