@@ -9,12 +9,14 @@ updated: 2026-12-04
 ---
 # Structure
 ![main()](db69a60822.png)
-<empty-block/>
-<empty-block/>
+0x30 크기의 버퍼를 생성한 후에 0x100 크기의 입력 값을 read() 함수로 입력 받고 해당 버퍼를 문자열로 출력한다.<br>이전과 마찬가지로 0x100 크기의 입력을 read() 함수를 통해 입력 받는다.
 ![checksec](24a708650f.png)
-<empty-block/>
-<empty-block/>
+PIE, Full RELRO를 제외한 보호 기법들이 걸려있다.
 # Vuln
+해당 코드에서 bof가 발생하며, 카나리 앞 \\x00 바이트를 다른 값으로 덮어 씌운다면 카나리를 릭할 수 있다.
+카나리를 릭하고 카나리를 이용하며 리턴 주소를 조작하고 ROP 가젯들을 이용하여 puts 함수의 주소를 알아내 libc의 오프셋과 뺀다면 libc 베이스 주소를 알아낼 수 있다.
+libc 베이스 주소와  system() 함수의 오프셋을 구해 더하면
+<empty-block/>
 # Exploit
 <empty-block/>
 ```python
