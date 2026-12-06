@@ -10,5 +10,12 @@ updated: 2026-12-06
 # Structure
 # Vuln
 # Exploit
+```python
+
+```
+<empty-block/>
+<empty-block/>
+![](3341b089da.png)
+플래그를 얻을 수 있다.
 # Notes
 <empty-block/>
