@@ -21,9 +21,10 @@ main() 함수부터 호출되는 함수들 외에 생성된 함수 4개가 있�
 ![check_alignment()](3c1b8b077f.png)
 check_alignment() 함수는 입력 값과 0xF를 and 연산하여 하위 4비트가 0인지 확인한 후에 0이 아니면 프로그램을 제한한다.
 ![execute_stage1()](b42ee72d5c.png)
-execute_stage() 함수는 stage_key와 `0xCAFEBABE` 문자열을 xor한 값을 input
+execute_stage1() 함수는 stage_key와 `0xCAFEBABE` 문자열을 xor한 값을 입력 값과 비교하여 같으면 통과시킨다.
+후에 입력 값과 stage_key를 xor하여 stage_key를 `0xCAFEBABE`로 만든다.
 ![execute_stage2()](1de018abac.png)
-<empty-block/>
+execute_stage2() 함수는 
 ![get_flag()](8cd9060f4d.png)
 <empty-block/>
 # Vuln
