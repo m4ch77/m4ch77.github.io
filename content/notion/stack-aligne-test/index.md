@@ -9,10 +9,9 @@ updated: 2026-12-07
 ---
 # Structure
 ![main()](c32e89ba99.png)
-main() 함수에서 
-<empty-block/>
+main() 함수에서 문자열들을 출력한 후에 vulnerable() 함수를 출력한다.
 ![vulnerable()](3b8518bd56.png)
-<empty-block/>
+vulnerable() 함수는 print_stage_info() 함수로 
 ![other functions](0ffa4fed9a.png)
 <empty-block/>
 ![check_alignment()](3c1b8b077f.png)
