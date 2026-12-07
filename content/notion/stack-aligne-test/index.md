@@ -24,10 +24,15 @@ check_alignment() 함수는 입력 값과 0xF를 and 연산하여 하위 4비트
 execute_stage1() 함수는 stage_key와 `0xCAFEBABE` 문자열을 xor한 값을 입력 값과 비교하여 같으면 통과시킨다.
 후에 입력 값과 stage_key를 xor하여 stage_key를 `0xCAFEBABE`로 만든다.
 ![execute_stage2()](1de018abac.png)
-execute_stage2() 함수는 stage1에서 정한 stage_key와 `0xF00DBABE`와 xor한 값을 입력 값과 비교하여 같으면 통과 시키
+execute_stage2() 함수는 stage1에서 정한 stage_key와 `0xF00DBABE`와 xor한 값을 입력 값과 비교하여 같으면 통과시킨다.
+후에 입력 값과 stage_key를 xor하여 stage_key를 `0xF00DBABE`로 만든다.
 ![get_flag()](8cd9060f4d.png)
+get_flag() 함수에서는 stage1, stage2 완료 여부를 확인하고, check_alignment() 함수로 16바이트 정렬이 되어 있는지 체크 후에 stage_key와 `0x12345678` 함수를 입력 값과 비교하여 같으면 쉘을 실행한다.
+![checksec](121b71488f.png)
 <empty-block/>
 # Vuln
+먼저, vulnerable() 함수에서 0x10 크기의 버퍼에 0x100 크기의 값을 입력받아 bof가 
+<empty-block/>
 <empty-block/>
 <empty-block/>
 <empty-block/>
