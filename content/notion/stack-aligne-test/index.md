@@ -9,12 +9,12 @@ updated: 2026-12-07
 ---
 # Structure
 ![main()](c32e89ba99.png)
-main() 함수에서 문자열들을 출력한 후에 vulnerable() 함수를 출력한다.
+main() 함수에서 문자열들을 출력한 후에 vulnerable() 함수를 호출한다.
 ![print_stage_info()](b609d22835.png)
-print_stage_info() 함수는 stage1, stage2
+print_stage_info() 함수는 stage1, stage2 통과 여부를 확인하고, 현재 스테이지의 현황을 출력하는 함수다.
 ![vulnerable()](3b8518bd56.png)
 vulnerable() 함수는 print_stage_info() 함수를 출력하여 
-<empty-block/>
+![](717da79cf7.png)
 <empty-block/>
 ![other functions](0ffa4fed9a.png)
 <empty-block/>
