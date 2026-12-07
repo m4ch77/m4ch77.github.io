@@ -3,12 +3,13 @@ title: "stack_aligne_test"
 date: 2026-12-06
 summary: "stack_aligne_test 문제 풀이"
 tags: ["Wargame"]
-updated: 2026-12-06
+updated: 2026-12-07
 # 이 파일은 Notion 에서 만들어졌습니다. 직접 고치면 다음 동기화에 덮입니다.
 # 원본: https://app.notion.com/p/stack_aligne_test-42e830f66e3d80e4b5bef005fa809db4
 ---
 # Structure
 ![main()](c32e89ba99.png)
+main() 함수에서 
 <empty-block/>
 ![vulnerable()](3b8518bd56.png)
 <empty-block/>
