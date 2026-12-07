@@ -69,10 +69,11 @@ payload += pop_rdi_ret+final_key+ret+get_flag
 p.sendlineafter(b'Input: ', payload)
 p.interactive()
 ```
-ROP로 맨 처음 stage_key와 stage1 xor 값인 `0xCAFEBABE`를 xor한 값을 rdi에 넣고 stage1 함수를 실행시키고, `0xCAFEBABE`로 바뀐 stage_key와 stage2 xor 값인 `0xF00DBABE`를 xor 한 값을 stage2 함수에 넣어서 호출한 다음
-<empty-block/>
+ROP로 맨 처음 stage_key와 stage1 xor 값인 `0xCAFEBABE`를 xor한 값을 rdi에 넣고 stage1 함수를 실행시키고, `0xCAFEBABE`로 바뀐 stage_key와 stage2 xor 값인 `0xF00DBABE`를 xor 한 값을 stage2 함수에 넣어서 호출하면 stage1,2는 통과할 수 있다.
+마지막으로 0xF00DBABE로 바뀐 stage_key와 get_flag() 함수 xor 값인 0x12345678을 xor한 값을 get_flag의 인자로 넣은뒤 함수를 호출하는 코드를 실행하면
 ![](33c974e373.png)
 플래그를 얻을 수 있다.
 # Notes
-코드에 명시된 함수 외에도 ida에서 생성되어 있는 함수가 있는지 확인하자
+코드에 명시된 함수 외에도 ida에서 생성되어 있는 함수가 있는지 확인하자.
+<empty-block/>
 <empty-block/>
