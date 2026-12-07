@@ -8,8 +8,16 @@ updated: 2026-12-07
 # 원본: https://app.notion.com/p/basic_rop_x86-42f830f66e3d80729dcbf46c356f819d
 ---
 # Structure
+![main()](32e78ef5d2.png)
+main 함수에서 0x40 크기의 버퍼를 생성한 후에 0x400 크기의 인자를 read() 함수로 입력 받은 후, 버퍼를 버퍼 크기만큼 write() 함수로 출력한다.
+![checksec](7e1e9a7513.png)
+NX를 제외한 보호 기법들이 걸려있지 않다.
 # Vuln
+0x40 크기의 버퍼에 0x400 크기의 값을 입력할 수 있어 bof가 발생하며, 카나리가 없어 카나리 릭 없이 return 주소를 조작할 수 있다.
+따라서 puts() 함수를 호출하여 puts@got 주소를 출력하면 puts() 함수의 주소를 얻을 수 있고, puts() 함수 오프셋을 빼 
 # Exploit
+<empty-block/>
+<empty-block/>
 <empty-block/>
 # Notes
 x64와 다르게 x86은 인자를 스택에 push하여 call을 호출하기 때문에 return 주소가 인자 위에 존재한다.
