@@ -8,18 +8,18 @@ updated: 2026-12-07
 # 원본: https://app.notion.com/p/stack_aligne_test-42e830f66e3d80e4b5bef005fa809db4
 ---
 # Structure
+![](717da79cf7.png)
+프로그램 실행 시 안내와 스테이지 완료 여부를 출력한다.
 ![main()](c32e89ba99.png)
-main() 함수에서 문자열들을 출력한 후에 vulnerable() 함수를 호출한다.
+main() 함수에서 안내들을 출력한 후에 vulnerable() 함수를 호출한다.
 ![print_stage_info()](b609d22835.png)
 print_stage_info() 함수는 stage1, stage2 통과 여부를 확인하고, 현재 스테이지의 현황을 출력하는 함수다.
 ![vulnerable()](3b8518bd56.png)
-vulnerable() 함수는 print_stage_info() 함수를 출력하여 
-![](717da79cf7.png)
-<empty-block/>
+vulnerable() 함수는 0x10 크기의 버퍼를 생성하고, print_stage_info() 함수를 호출한 뒤에 0x100 크기를 버퍼에 read() 함수로 입력받는다.
 ![other functions](0ffa4fed9a.png)
-<empty-block/>
+main() 함수부터 호출되는 함수들 외에 생성된 함수 4개가 있다.
 ![check_alignment()](3c1b8b077f.png)
-<empty-block/>
+check_alignment() 함수는 
 ![execute_stage1()](b42ee72d5c.png)
 <empty-block/>
 ![execute_stage2()](1de018abac.png)
