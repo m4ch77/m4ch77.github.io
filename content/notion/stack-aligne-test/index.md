@@ -24,7 +24,7 @@ check_alignment() 함수는 입력 값과 0xF를 and 연산하여 하위 4비트
 execute_stage1() 함수는 stage_key와 `0xCAFEBABE` 문자열을 xor한 값을 입력 값과 비교하여 같으면 통과시킨다.
 후에 입력 값과 stage_key를 xor하여 stage_key를 `0xCAFEBABE`로 만든다.
 ![execute_stage2()](1de018abac.png)
-execute_stage2() 함수는 stage1에서 정한 stage_key와 0xF00DBABE와 xor한 값을 인풋ㄱ
+execute_stage2() 함수는 stage1에서 정한 stage_key와 0xF00DBABE와 xor한 값을 입력 값과 비교하여 
 ![get_flag()](8cd9060f4d.png)
 <empty-block/>
 # Vuln
