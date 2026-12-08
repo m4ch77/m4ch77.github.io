@@ -9,7 +9,7 @@ updated: 2026-12-08
 ---
 # Structure
 ![main()](4a87c09206.png)
-main() 함수에서
+main() 함수에서 
 <empty-block/>
 <empty-block/>
 # Vuln
